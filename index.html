@@ -1,0 +1,3512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quiet Steps — Wellness &amp; JEE Prep</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4a7c6b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — WARM BOTANICAL MINIMALISM (LIGHT DEFAULT + DARK)
+       ===================================================================== */
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --card-soft: #faf8f3;
+      --border: #e6e0d4;
+      --border-subtle: rgba(38, 48, 43, 0.07);
+      --primary: #4a7c6b;
+      --primary-hover: #3c6658;
+      --primary-soft: #eaf2ee;
+      --accent: #c4765b;
+      --accent-soft: #f7ece6;
+      --text: #26302b;
+      --muted: #66736c;
+      --dim: #8c9891;
+      --danger: #b8524a;
+      --danger-soft: #f9ebea;
+      --sky: #4a7b9d;
+      --sky-soft: #e9f2f7;
+      --amber: #b5813e;
+      --amber-soft: #f7f0e4;
+
+      --radius-card: 16px;
+      --radius-input: 12px;
+      --radius-pill: 999px;
+      --shadow: 0 2px 12px rgba(38, 48, 43, 0.04);
+      --shadow-lg: 0 12px 32px rgba(38, 48, 43, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #181d1b;
+      --card: #222926;
+      --card-soft: #1d2320;
+      --border: #303935;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --primary: #6fa893;
+      --primary-hover: #82b8a4;
+      --primary-soft: rgba(111, 168, 147, 0.14);
+      --accent: #d89074;
+      --accent-soft: rgba(216, 144, 116, 0.14);
+      --text: #eae7df;
+      --muted: #a2ada7;
+      --dim: #738079;
+      --danger: #e07a73;
+      --danger-soft: rgba(224, 122, 115, 0.14);
+      --sky: #84b2d1;
+      --sky-soft: rgba(132, 178, 209, 0.14);
+      --amber: #d9ad73;
+      --amber-soft: rgba(217, 173, 115, 0.14);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: var(--primary); text-decoration: none; }
+
+    /* =====================================================================
+       3. LAYOUT — TOP NAV (DESKTOP) + BOTTOM TAB BAR (MOBILE)
+       ===================================================================== */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1060px; margin: 0 auto;
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+      font-weight: 700; font-size: 15.5px; letter-spacing: -0.02em;
+      color: var(--text); flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .desktop-nav {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--card-soft);
+      padding: 4px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+    .nav-btn {
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      font-size: 13.5px; font-weight: 500; color: var(--muted);
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { background: var(--primary); color: #ffffff; font-weight: 600; }
+    [data-theme="dark"] .nav-btn.active { color: #181d1b; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--muted); transition: all 0.15s;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--primary); }
+
+    .main-container {
+      max-width: 980px; margin: 0 auto;
+      padding: 24px 18px 72px;
+    }
+    .view { display: none; animation: calmFade 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes calmFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around; align-items: center;
+    }
+    .mob-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 10px; border-radius: 12px;
+      font-size: 11px; font-weight: 500; color: var(--muted);
+    }
+    .mob-btn .ico { font-size: 18px; line-height: 1; }
+    .mob-btn.active { color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+
+    /* =====================================================================
+       4. REUSABLE COMPONENTS
+       ===================================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-soft {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 15.5px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: var(--radius-input);
+      font-size: 13.5px; font-weight: 600; transition: all 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    [data-theme="dark"] .btn-primary { color: #181d1b; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { filter: brightness(0.96); }
+    .btn-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(196,118,91,0.25); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--card-soft); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 10px; }
+
+    .form-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px;
+      border-radius: var(--radius-input);
+      background: var(--card-soft); border: 1px solid var(--border);
+      font-size: 13.5px; color: var(--text); outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .textarea { resize: vertical; min-height: 74px; }
+
+    .pill-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pill-btn {
+      padding: 7px 14px; border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--text); }
+    .pill-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 600; }
+    [data-theme="dark"] .pill-btn.active { color: #181d1b; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 600;
+    }
+    .badge-sage { background: var(--primary-soft); color: var(--primary); }
+    .badge-terra { background: var(--accent-soft); color: var(--accent); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-muted { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
+
+    .prog-track {
+      width: 100%; height: 7px; border-radius: 99px;
+      background: var(--card-soft); border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+    .prog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.3s ease; }
+
+    .row-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 14px; border-radius: 12px;
+      background: var(--card-soft); border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+    .row-item:last-child { margin-bottom: 0; }
+    .chk {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid var(--border); background: var(--card);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; flex-shrink: 0; transition: all 0.15s;
+    }
+    .chk.round { border-radius: 99px; }
+    .chk.on { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    [data-theme="dark"] .chk.on { color: #181d1b; }
+
+    .blur-private { filter: blur(6px); user-select: none; transition: filter 0.2s; }
+    .blur-private:hover { filter: blur(2px); }
+
+    .hm-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+    .hm-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; }
+    .hm-cell { width: 100%; aspect-ratio: 1; min-width: 10px; border-radius: 3px; background: var(--card-soft); border: 1px solid var(--border-subtle); }
+    .hm-1 { background: rgba(74, 124, 107, 0.25); }
+    .hm-2 { background: rgba(74, 124, 107, 0.50); }
+    .hm-3 { background: rgba(74, 124, 107, 0.78); }
+    .hm-4 { background: var(--primary); }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(24, 29, 27, 0.55); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; max-width: 540px; width: 100%;
+      max-height: 88vh; overflow-y: auto; padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .breath-box {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 28px 16px; background: var(--card-soft); border-radius: 16px; margin-bottom: 16px;
+    }
+    .breath-circle {
+      width: 112px; height: 112px; border-radius: 999px;
+      background: var(--primary-soft); border: 2px solid var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13.5px; color: var(--primary);
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+    }
+    .b-in { transform: scale(1.36); box-shadow: 0 0 36px rgba(74,124,107,0.28); }
+    .b-hold { transform: scale(1.36); box-shadow: 0 0 40px rgba(196,118,91,0.28); border-color: var(--accent); color: var(--accent); }
+    .b-out { transform: scale(0.9); box-shadow: none; }
+
+    .toast {
+      position: fixed; bottom: 82px; right: 20px; z-index: 120;
+      background: var(--text); color: var(--bg);
+      padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-lg); display: none; max-width: 340px;
+    }
+    .toast.show { display: block; animation: calmFade 0.2s ease; }
+
+    .flex { display: flex; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .wrap { flex-wrap: wrap; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .text-muted { color: var(--muted); }
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 12px; }
+    .font-bold { font-weight: 650; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .empty { text-align: center; padding: 22px 12px; color: var(--muted); font-size: 13px; }
+    .banner-warn {
+      background: var(--amber-soft); border: 1px solid rgba(181,129,62,0.3);
+      color: var(--text); padding: 14px 16px; border-radius: 14px; font-size: 13px; margin-bottom: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .desktop-nav { display: none; }
+      .mobile-nav { display: flex; }
+      .main-container { padding: 18px 14px 88px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .grid-2-mob { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">🌿</div>
+      <span>Quiet Steps</span>
+    </div>
+
+    <nav class="desktop-nav" id="desktop-nav">
+      <button class="nav-btn active" data-tab="today">Today</button>
+      <button class="nav-btn" data-tab="habits">Habits &amp; Health</button>
+      <button class="nav-btn" data-tab="voice">Voice Journal</button>
+      <button class="nav-btn" data-tab="reading">Reading</button>
+      <button class="nav-btn" data-tab="jee">JEE Prep</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm" id="sync-status-pill" onclick="handleSyncPillClick()" style="border-radius:999px; font-size:12px; padding:5px 11px;" title="Cross-Device Cloud Sync">☁️ Sync Off</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Switch Theme">🌙</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Settings &amp; Sync">⚙️</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="main-container">
+
+  <!-- ================================================================
+       TAB 1: TODAY (DEFAULT WELLNESS HOME)
+       ================================================================ -->
+  <section id="tab-today" class="view active">
+    <div class="card" style="background: linear-gradient(135deg, var(--card), var(--primary-soft));">
+      <div class="flex-between wrap gap-3">
+        <div>
+          <div class="text-xs font-bold" style="color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;" id="today-date-str"></div>
+          <h1 style="margin:4px 0 6px; font-size:24px; letter-spacing:-0.02em;" id="today-greeting">Good evening</h1>
+          <p class="text-sm text-muted" style="margin:0; max-width:540px;" id="today-quote"></p>
+        </div>
+        <button class="btn btn-accent" onclick="openSOSModal()">🫧 Urge SOS · Breathe</button>
+      </div>
+    </div>
+
+    <!-- Calm Auto-Backlog Notice Pill -->
+    <div id="today-autobacklog-pill" class="card-soft mb-3 flex-between wrap gap-2" style="display:none; background:var(--amber-soft); border-color:rgba(181,129,62,0.3);">
+      <span class="text-sm" id="today-autobacklog-text"></span>
+      <div class="flex gap-2">
+        <button class="btn btn-primary btn-sm" onclick="switchTab('jee'); switchJeeSub('practice');">View Backlog</button>
+        <button class="btn btn-outline btn-sm" onclick="dismissAutoBacklogBanner()">✕</button>
+      </div>
+    </div>
+
+    <!-- Daily Wellness Snapshot Cards -->
+    <div class="grid grid-2 mb-3">
+      <!-- Sleep -->
+      <div class="card" style="margin:0;">
+        <div class="flex-between mb-2">
+          <span class="card-title">🌙 Sleep</span>
+          <span class="badge badge-sage" id="snap-sleep-badge">-- hrs</span>
+        </div>
+        <p class="text-xs text-muted mb-3">Consistent rest rebuilds focus and willpower.</p>
+        <div class="flex gap-2 wrap" style="align-items:center;">
+          <input class="input" type="number" step="0.5" min="0" max="16" id="snap-sleep-in" placeholder="Hours" style="width:96px;" onchange="quickLogSleep(this.value)" />
+          <button class="btn btn-soft btn-sm" onclick="quickLogSleep(7.5)">7.5h</button>
+          <button class="btn btn-soft btn-sm" onclick="quickLogSleep(8)">8h</button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="card" style="margin:0;">
+        <div class="flex-between mb-2">
+          <span class="card-title">🌱 Body</span>
+          <span class="text-xs text-muted">Water · Meals · Move</span>
+        </div>
+        <div class="flex-between mb-2">
+          <span class="text-sm">💧 Water Glasses</span>
+          <div class="flex gap-2" style="align-items:center;">
+            <button class="btn btn-outline btn-sm" onclick="adjTodayHealth('water', -1)">−</button>
+            <strong class="tabular" id="snap-water-val" style="min-width:22px; text-align:center;">0</strong>
+            <button class="btn btn-soft btn-sm" onclick="adjTodayHealth('water', 1)">+</button>
+          </div>
+        </div>
+        <div class="flex gap-2 wrap mt-2">
+          <button class="btn btn-sm" id="snap-meals-btn" onclick="toggleTodayMeals()">🥗 Healthy Meals</button>
+          <button class="btn btn-sm" id="snap-move-btn" onclick="toggleTodayMove()">🏃 Workout</button>
+        </div>
+      </div>
+
+      <!-- Clean Streak (with privacy blur toggle) -->
+      <div class="card" style="margin:0;">
+        <div class="flex-between mb-2">
+          <span class="card-title" id="snap-clean-title">🛡️ Personal Reset</span>
+          <div class="flex gap-2" style="align-items:center;">
+            <span class="badge badge-sage" id="snap-clean-days">0 days</span>
+            <button class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px;" onclick="toggleCleanBlur()" title="Toggle privacy blur">👁️</button>
+          </div>
+        </div>
+        <p class="text-xs text-muted mb-3">One calm day at a time. No guilt, just awareness.</p>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-primary btn-sm" id="snap-clean-checkin" onclick="checkInCleanToday()">✓ Check in Clean</button>
+          <button class="btn btn-outline btn-sm" onclick="openModal('modal-slip')">Gentle Reset</button>
+        </div>
+      </div>
+
+      <!-- Reading Today -->
+      <div class="card" style="margin:0;">
+        <div class="flex-between mb-2">
+          <span class="card-title">📖 Reading Today</span>
+          <span class="text-xs font-bold" style="color:var(--primary);" id="snap-read-text">0 / 15 pg</span>
+        </div>
+        <div class="prog-track mb-3"><div class="prog-fill" id="snap-read-bar" style="width:0%;"></div></div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-soft btn-sm" onclick="logReadingPages(5)">+5 pg</button>
+          <button class="btn btn-soft btn-sm" onclick="logReadingPages(10)">+10 pg</button>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('reading')">Library →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single Calm JEE Study Habit Card -->
+    <div class="card">
+      <div class="flex-between wrap gap-3">
+        <div class="flex gap-3" style="align-items:center; cursor:pointer;" onclick="toggleJEEHabitToday()">
+          <span class="chk round" id="today-jee-chk"></span>
+          <div>
+            <div class="card-title">JEE Study Habit</div>
+            <div class="text-xs text-muted" id="today-jee-sub">Today: 0.0h / 6h goal · Even one focused block counts.</div>
+          </div>
+        </div>
+        <div class="flex gap-2 wrap" style="align-items:center;">
+          <span class="badge badge-sage" id="today-jee-pill">0d streak</span>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('jee'); switchJeeSub('study');">⏱️ Open Timer</button>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('jee');">JEE Prep →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simple Daily Habit Checklist -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">✓ Daily Habits</h3>
+          <p class="card-sub">Quick check-ins for today</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('habits')">Manage Habits →</button>
+      </div>
+      <div id="today-habits-quick"></div>
+    </div>
+
+    <!-- Collapsible Today's Schedule Peek -->
+    <div class="card">
+      <div class="flex-between wrap gap-2" style="cursor:pointer;" onclick="toggleSchedulePeek()">
+        <div>
+          <h3 class="card-title">📅 Today's Schedule Peek</h3>
+          <p class="card-sub" id="peek-sub">Synced Google Calendar blocks</p>
+        </div>
+        <div class="flex gap-2" style="align-items:center;" onclick="event.stopPropagation()">
+          <input class="input" type="date" id="peek-date-in" style="width:auto; padding:5px 9px; font-size:12px;" onchange="renderTodaySchedulePeek()" />
+          <button class="btn btn-outline btn-sm" onclick="switchTab('jee'); switchJeeSub('schedule');">Full Week →</button>
+        </div>
+      </div>
+      <div id="peek-body" class="mt-3"></div>
+    </div>
+
+    <!-- Quick Daily Reflection -->
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h3 class="card-title">✨ One Small Win Today</h3>
+        <span class="text-xs text-muted">Auto-saves locally</span>
+      </div>
+      <input class="input" id="today-win-input" placeholder="Write one small thing you showed up for today..." oninput="saveTodayWin(this.value)" />
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TAB 2: HABITS & HEALTH
+       ================================================================ -->
+  <section id="tab-habits" class="view">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Daily Habit Tracker</h2>
+          <p class="card-sub">Gentle consistency over perfection · 7-day visual strip</p>
+        </div>
+        <form onsubmit="addHabit(event)" class="flex gap-2">
+          <input class="input" id="new-habit-in" required placeholder="Add custom habit..." style="width:185px; padding:7px 11px;" />
+          <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+        </form>
+      </div>
+      <div id="habits-list"></div>
+    </div>
+
+    <div class="grid grid-2 mb-3">
+      <!-- Clean Streak Tracker -->
+      <div class="card" style="margin:0;">
+        <div class="card-head">
+          <h3 class="card-title" id="hab-clean-title">🛡️ Personal Reset</h3>
+          <div class="flex gap-2">
+            <button class="btn btn-outline btn-sm" onclick="toggleCleanBlur()">👁️ Blur</button>
+            <button class="btn btn-outline btn-sm" onclick="openSettingsModal()">Rename</button>
+          </div>
+        </div>
+        <div class="card-soft mb-3" style="text-align:center;">
+          <div class="text-xs text-muted" style="text-transform:uppercase; letter-spacing:0.06em;">Current Streak</div>
+          <div class="tabular" id="hab-clean-big" style="font-size:34px; font-weight:750; color:var(--primary); margin:4px 0;">0 days</div>
+          <div class="text-xs text-muted">Best: <strong id="hab-clean-best">0 days</strong></div>
+        </div>
+        <div class="field mb-3">
+          <label>Why I'm doing this</label>
+          <input class="input" id="clean-why-in" placeholder="e.g. Clearer mind, better energy for JEE and life..." oninput="saveCleanWhy(this.value)" />
+        </div>
+        <div class="flex gap-2 mb-3">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="checkInCleanToday()">✓ Check in Clean Today</button>
+          <button class="btn btn-outline btn-sm" onclick="openModal('modal-slip')">Trigger Log &amp; Reset</button>
+        </div>
+        <div class="text-xs font-bold text-muted mb-2">Trigger Patterns</div>
+        <div id="clean-triggers-summary" class="mb-2 flex gap-2 wrap"></div>
+        <div id="clean-resets-list" style="max-height:140px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- Health Daily Log -->
+      <div class="card" style="margin:0;">
+        <div class="card-head">
+          <h3 class="card-title">Health Log</h3>
+          <input class="input" type="date" id="hl-date" style="width:auto; padding:5px 9px; font-size:12px;" onchange="renderHealthForm()" />
+        </div>
+        <div class="form-grid mb-3">
+          <div class="field"><label>Sleep (Hours)</label><input class="input" type="number" step="0.5" min="0" max="16" id="hl-sleep" onchange="saveHealthForm()" /></div>
+          <div class="field"><label>Bedtime</label><input class="input" type="time" id="hl-bed" onchange="saveHealthForm()" /></div>
+          <div class="field"><label>Wake Time</label><input class="input" type="time" id="hl-wake" onchange="saveHealthForm()" /></div>
+          <div class="field"><label>Healthy Meals (0–3)</label><input class="input" type="number" min="0" max="3" id="hl-meals" onchange="saveHealthForm()" /></div>
+          <div class="field">
+            <label>Water Glasses</label>
+            <div class="flex gap-2" style="align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="adjHealthFormWater(-1)">−</button>
+              <input class="input" type="number" min="0" max="15" id="hl-water" style="text-align:center;" onchange="saveHealthForm()" />
+              <button type="button" class="btn btn-soft btn-sm" onclick="adjHealthFormWater(1)">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Workout Done?</label>
+            <label class="flex gap-2 text-sm mt-2" style="align-items:center; cursor:pointer;">
+              <input type="checkbox" id="hl-workedout" onchange="saveHealthForm()" /> Completed
+            </label>
+          </div>
+          <div class="field" style="grid-column:1/-1;"><label>Workout / Movement Note</label><input class="input" id="hl-workout" placeholder="e.g. 20 min walk, pushups, stretching..." onchange="saveHealthForm()" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Urge SOS Card -->
+    <div class="card" style="background: linear-gradient(135deg, var(--card), var(--accent-soft));">
+      <div class="flex-between wrap gap-3">
+        <div>
+          <h3 class="card-title">🫧 Feeling an Urge or Overwhelmed?</h3>
+          <p class="card-sub">Pause for 60 seconds of 4-4-4-4 box breathing to let the wave pass.</p>
+        </div>
+        <button class="btn btn-accent" onclick="openSOSModal()">Start Breathing Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TAB 3: VOICE JOURNAL (STRICTLY LOCAL — NEVER CLOUD SYNCED)
+       ================================================================ -->
+  <section id="tab-voice" class="view">
+    <div id="voice-file-banner" class="banner-warn" style="display:none;">
+      <strong>Heads up (Local File Mode):</strong> Chrome sometimes blocks microphone access when opened directly via <code>file://</code>. For rock-solid mic recording and persistent storage, run this one-line command in the folder containing <code>index.html</code>:<br/>
+      <code style="display:inline-block; margin-top:6px; padding:4px 8px; background:var(--card); border-radius:6px;">python3 -m http.server 8000</code> → then open <strong>http://localhost:8000</strong>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Voice Tracking Journal</h2>
+          <p class="card-sub">Speak freely instead of typing. Audio stays 100% private in your device's IndexedDB.</p>
+        </div>
+        <div class="flex gap-2 wrap" style="align-items:center;">
+          <span class="badge badge-sage">🔒 Stored on this device only — never uploaded to cloud sync</span>
+          <span class="badge badge-muted" id="speech-status-badge">Speech-to-Text</span>
+        </div>
+      </div>
+
+      <div class="card-soft mb-3" style="text-align:center;">
+        <canvas id="voice-canvas" style="width:100%; height:64px; display:block; margin-bottom:10px;"></canvas>
+        <div class="tabular font-bold" id="rec-timer" style="font-size:28px; color:var(--primary);">00:00</div>
+        <div class="text-xs text-muted mb-3" id="rec-status">Ready to record</div>
+        <div class="flex-center gap-2">
+          <button class="btn btn-primary" id="btn-rec-start" onclick="startRecording()">🎙️ Start Recording</button>
+          <button class="btn btn-danger" id="btn-rec-stop" onclick="stopRecording()" style="display:none;">⏹️ Stop</button>
+        </div>
+      </div>
+
+      <div id="voice-save-panel" style="display:none; border-top:1px solid var(--border); padding-top:14px;">
+        <audio id="voice-preview" controls style="width:100%; margin-bottom:12px;"></audio>
+        <div class="form-grid mb-2">
+          <div class="field"><label>Title</label><input class="input" id="vj-title" placeholder="e.g. Evening check-in..." /></div>
+          <div class="field">
+            <label>Mood Tag</label>
+            <select class="select" id="vj-mood">
+              <option value="Calm">🌿 Calm</option>
+              <option value="Focused">🎯 Focused</option>
+              <option value="Anxious">💭 Anxious</option>
+              <option value="Tired">😴 Tired</option>
+              <option value="Grateful">✨ Grateful</option>
+              <option value="Slump">🌧️ Slump</option>
+            </select>
+          </div>
+        </div>
+        <div class="field mb-3">
+          <label>Live Transcript / Notes</label>
+          <textarea class="textarea" id="vj-notes" placeholder="Auto-transcribed if supported, or type a quick note..."></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-primary btn-sm" onclick="saveVoiceEntry()">Save Entry Locally</button>
+          <button class="btn btn-outline btn-sm" onclick="discardVoice()">Discard</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="voice-entries-list"></div>
+  </section>
+
+  <!-- ================================================================
+       TAB 4: READING TRACKER
+       ================================================================ -->
+  <section id="tab-reading" class="view">
+    <div class="card">
+      <div class="flex-between wrap gap-3">
+        <div class="flex gap-3" style="align-items:center;">
+          <div id="read-ring-wrap"></div>
+          <div>
+            <h2 class="card-title">Daily Reading Goal</h2>
+            <p class="card-sub"><strong id="rd-today-num">0</strong> / <span id="rd-goal-num">15</span> pages today</p>
+            <div class="flex gap-2 mt-2" style="align-items:center;">
+              <span class="text-xs text-muted">Daily Goal:</span>
+              <input class="input" type="number" min="1" id="rd-goal-in" style="width:74px; padding:4px 8px; font-size:12px;" onchange="updateReadGoal(this.value)" />
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 wrap" style="align-items:center;">
+          <button class="btn btn-soft btn-sm" onclick="logReadingPages(5)">+5 pg</button>
+          <button class="btn btn-soft btn-sm" onclick="logReadingPages(10)">+10 pg</button>
+          <form onsubmit="logCustomReading(event)" class="flex gap-2">
+            <input class="input" type="number" min="1" id="rd-custom-in" required placeholder="Pages" style="width:82px; padding:6px 10px;" />
+            <button type="submit" class="btn btn-primary btn-sm">Log</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="pill-bar" style="margin:0;">
+          <button class="pill-btn active" id="shelf-reading" onclick="setBookShelf('reading')">Currently Reading</button>
+          <button class="pill-btn" id="shelf-finished" onclick="setBookShelf('finished')">Finished</button>
+          <button class="pill-btn" id="shelf-want" onclick="setBookShelf('want')">Want to Read</button>
+        </div>
+      </div>
+
+      <form onsubmit="addBook(event)" class="form-grid mb-3">
+        <div class="field"><input class="input" id="bk-title" required placeholder="Book Title" /></div>
+        <div class="field"><input class="input" id="bk-author" placeholder="Author" /></div>
+        <div class="field"><input class="input" type="number" min="1" id="bk-total" required placeholder="Total Pages" /></div>
+        <div class="field"><input class="input" type="number" min="0" id="bk-cur" placeholder="Current Page (0)" /></div>
+        <div class="field">
+          <select class="select" id="bk-status">
+            <option value="reading">Currently Reading</option>
+            <option value="want">Want to Read</option>
+            <option value="finished">Finished</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Book</button>
+      </form>
+
+      <div class="grid grid-2" id="books-grid"></div>
+    </div>
+
+    <!-- Dedicated Thoughts & Takeaways Section -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">💭 Thoughts &amp; Takeaways</h3>
+          <p class="card-sub">Capture quotes or ideas from your reading</p>
+        </div>
+      </div>
+      <form onsubmit="addReadingThought(event)" class="form-grid mb-3">
+        <div class="field">
+          <label>Book (Optional)</label>
+          <select class="select" id="rt-book"></select>
+        </div>
+        <div class="field" style="grid-column:span 2;">
+          <label>Thought / Quote</label>
+          <input class="input" id="rt-text" required placeholder="Write a takeaway or reflection..." />
+        </div>
+        <div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Save Thought</button></div>
+      </form>
+      <div id="reading-thoughts-list"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TAB 5: JEE PREP (6 SUB-TABS)
+       ================================================================ -->
+  <section id="tab-jee" class="view">
+    <div class="pill-bar" id="jee-subnav">
+      <button class="pill-btn active" data-sub="overview" onclick="switchJeeSub('overview')">Overview</button>
+      <button class="pill-btn" data-sub="schedule" onclick="switchJeeSub('schedule')">Schedule</button>
+      <button class="pill-btn" data-sub="mocks" onclick="switchJeeSub('mocks')">Mock Tests</button>
+      <button class="pill-btn" data-sub="study" onclick="switchJeeSub('study')">Study &amp; Timer</button>
+      <button class="pill-btn" data-sub="syllabus" onclick="switchJeeSub('syllabus')">Syllabus</button>
+      <button class="pill-btn" data-sub="practice" onclick="switchJeeSub('practice')">Practice, To-Do &amp; Coach</button>
+    </div>
+
+    <!-- SUB-TAB 1: OVERVIEW -->
+    <div id="jee-overview" class="jee-sub">
+      <div class="grid grid-3 grid-2-mob mb-3" id="jee-ov-cards"></div>
+      <div class="grid grid-2">
+        <div class="card" style="margin:0;">
+          <div class="card-head"><h3 class="card-title">Syllabus Completion</h3></div>
+          <div id="jee-ov-syl-bars"></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-head"><h3 class="card-title">Upcoming Test</h3></div>
+          <div id="jee-ov-upcoming"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 2: SCHEDULE -->
+    <div id="jee-schedule" class="jee-sub" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">JEE Study Schedule</h3>
+            <p class="card-sub">Unchecked past tasks auto-sync to JEE Backlog · Sync via Cloud or import .ics</p>
+          </div>
+          <div class="flex gap-2 wrap">
+            <button class="pill-btn active" id="sch-f-upcoming" onclick="setSchFilter('upcoming')">Today &amp; Upcoming</button>
+            <button class="pill-btn" id="sch-f-all" onclick="setSchFilter('all')">Show Past &amp; All</button>
+            <button class="btn btn-outline btn-sm" id="sch-mode-btn" onclick="toggleCalendarMode()">Live Google Embed</button>
+          </div>
+        </div>
+
+        <div class="card-soft mb-3 flex-between wrap gap-2">
+          <label class="flex gap-2 text-sm font-bold" style="align-items:center; cursor:pointer;">
+            <input type="checkbox" id="sch-auto-bl-chk" onchange="updateAutoBacklogSettings(false)" />
+            Auto-move missed tasks to JEE Backlog
+          </label>
+          <div class="flex gap-2 wrap" style="align-items:center;">
+            <select class="select" id="sch-auto-bl-mode" style="width:auto; padding:5px 9px; font-size:12px;" onchange="updateAutoBacklogSettings(false)">
+              <option value="midnight">After midnight (next day)</option>
+              <option value="block_end">After time block ends (same day)</option>
+            </select>
+            <button class="btn btn-soft btn-sm" onclick="syncMissedScheduleToBacklog(true)">↻ Sync Missed Now</button>
+          </div>
+        </div>
+
+        <div id="sch-local-panel">
+          <div id="sch-events-list"></div>
+          <details class="mt-4">
+            <summary class="text-sm font-bold" style="cursor:pointer; color:var(--primary);">+ Add Local Schedule Event</summary>
+            <form onsubmit="addScheduleEvent(event)" class="form-grid mt-3">
+              <div class="field"><label>Date</label><input class="input" type="date" id="ev-date" required /></div>
+              <div class="field"><label>Time (or All Day)</label><input class="input" id="ev-time" placeholder="15:00-17:00" /></div>
+              <div class="field" style="grid-column:span 2;"><label>Title</label><input class="input" id="ev-title" required placeholder="e.g. Rotational Motion PYQs" /></div>
+              <div class="field">
+                <label>Subject</label>
+                <select class="select" id="ev-sub">
+                  <option value="physics">Physics</option>
+                  <option value="chemistry">Chemistry</option>
+                  <option value="maths">Maths</option>
+                  <option value="coaching">Coaching</option>
+                  <option value="mixed">Mixed</option>
+                  <option value="wellness">Rest / Wellness</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Add Event</button></div>
+            </form>
+          </details>
+        </div>
+
+        <div id="sch-embed-panel" style="display:none;">
+          <div id="sch-iframe-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary class="card-title" style="cursor:pointer;">🔗 Google Calendar Integration (.ics Import &amp; Live Embed)</summary>
+          <div class="grid grid-2 mt-3">
+            <div class="card-soft">
+              <div class="font-bold text-sm mb-2">1. Import Google Calendar (.ics)</div>
+              <p class="text-xs text-muted mb-3">Export your calendar from Google Calendar Settings (<code>.ics</code>) and upload it here to merge events offline.</p>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                📂 Upload .ics File
+                <input type="file" accept=".ics,text/calendar" onchange="importICSFile(event)" style="display:none;" />
+              </label>
+            </div>
+            <div class="card-soft">
+              <div class="font-bold text-sm mb-2">2. Live Google Calendar Embed URL</div>
+              <p class="text-xs text-muted mb-2">Paste your Google Calendar Embed URL to toggle a live view when online.</p>
+              <div class="flex gap-2">
+                <input class="input" id="gcal-embed-in" placeholder="https://calendar.google.com/calendar/embed?..." />
+                <button class="btn btn-primary btn-sm" onclick="saveGCalEmbed()">Save</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 3: MOCK TESTS -->
+    <div id="jee-mocks" class="jee-sub" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">Mock Score % Trend</h3>
+            <p class="card-sub">Track JEE Mains &amp; Advanced performance</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="pill-btn active" id="mkf-all" onclick="setMockFilter('all')">All</button>
+            <button class="pill-btn" id="mkf-mains" onclick="setMockFilter('mains')">Mains</button>
+            <button class="pill-btn" id="mkf-advanced" onclick="setMockFilter('advanced')">Advanced</button>
+          </div>
+        </div>
+        <div id="mocks-chart" style="min-height:190px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Log Mock Test</h3></div>
+        <form onsubmit="addMockTest(event)" class="form-grid">
+          <div class="field">
+            <label>Exam</label>
+            <select class="select" id="mk-exam" onchange="autoMockMax()">
+              <option value="mains">JEE Mains</option>
+              <option value="advanced">JEE Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Type</label>
+            <select class="select" id="mk-type"><option value="partial">Partial</option><option value="full">Full Syllabus</option></select>
+          </div>
+          <div class="field"><label>Paper</label><input class="input" id="mk-paper" placeholder="e.g. p1" /></div>
+          <div class="field"><label>Date</label><input class="input" type="date" id="mk-date" required /></div>
+          <div class="field"><label>Physics</label><input class="input" type="number" id="mk-p" required value="0" /></div>
+          <div class="field"><label>Chemistry</label><input class="input" type="number" id="mk-c" required value="0" /></div>
+          <div class="field"><label>Maths</label><input class="input" type="number" id="mk-m" required value="0" /></div>
+          <div class="field"><label>Max Marks</label><input class="input" type="number" id="mk-max" required value="300" /></div>
+          <div class="field" style="grid-column:1/-1;"><label>Notes / Error Book</label><input class="input" id="mk-notes" placeholder="Mistakes, weak chapters, reflection..." /></div>
+          <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary btn-sm">+ Save Mock Test</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary class="card-title" style="cursor:pointer;">⚖️ Compare Two Tests Side-by-Side</summary>
+          <div class="grid grid-2 mt-3 mb-3">
+            <div class="field"><label>Test A</label><select class="select" id="cmp-a" onchange="renderMockCompare()"></select></div>
+            <div class="field"><label>Test B</label><select class="select" id="cmp-b" onchange="renderMockCompare()"></select></div>
+          </div>
+          <div id="cmp-result"></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Logged Mock Tests</h3></div>
+        <div id="mocks-list"></div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 4: STUDY & TIMER -->
+    <div id="jee-study" class="jee-sub" style="display:none;">
+      <div class="grid grid-2">
+        <div class="card" style="margin:0;">
+          <div class="card-head">
+            <h3 class="card-title">Focus Timer</h3>
+            <div class="flex gap-2">
+              <button class="pill-btn active" id="tm-25" onclick="setTimerMode('25')">25/5</button>
+              <button class="pill-btn" id="tm-50" onclick="setTimerMode('50')">50/10</button>
+              <button class="pill-btn" id="tm-sw" onclick="setTimerMode('sw')">Stopwatch</button>
+            </div>
+          </div>
+          <div class="grid grid-2 mb-3">
+            <div class="field">
+              <label>Subject</label>
+              <select class="select" id="tm-sub">
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="maths">Maths</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Activity</label>
+              <select class="select" id="tm-act">
+                <option value="practice">Practice</option>
+                <option value="lecture">Lecture</option>
+                <option value="revision">Revision</option>
+              </select>
+            </div>
+          </div>
+          <div style="text-align:center; padding:12px 0;">
+            <div class="tabular font-bold" id="tm-disp" style="font-size:50px; letter-spacing:-0.03em; color:var(--primary);">25:00</div>
+          </div>
+          <div class="flex-center gap-2 wrap">
+            <button class="btn btn-primary btn-sm" id="tm-start" onclick="toggleTimer()">Start</button>
+            <button class="btn btn-outline btn-sm" onclick="resetTimer()">Reset</button>
+            <button class="btn btn-soft btn-sm" onclick="finishAndLogTimer()">Finish &amp; Log</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="card-head"><h3 class="card-title">Log Study Hours</h3></div>
+          <form onsubmit="addStudyHours(event)" class="form-grid">
+            <div class="field"><label>Date</label><input class="input" type="date" id="hr-date" required /></div>
+            <div class="field">
+              <label>Subject</label>
+              <select class="select" id="hr-sub">
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="maths">Maths</option>
+                <option value="mixed">Mixed</option>
+              </select>
+            </div>
+            <div class="field"><label>Lecture (hrs)</label><input class="input" type="number" step="0.05" min="0" id="hr-lec" value="0" /></div>
+            <div class="field"><label>Practice (hrs)</label><input class="input" type="number" step="0.05" min="0" id="hr-prac" value="0" /></div>
+            <div class="field"><label>Revision (hrs)</label><input class="input" type="number" step="0.05" min="0" id="hr-rev" value="0" /></div>
+            <div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary btn-sm" style="width:100%;">+ Log Hours</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-4">
+        <div class="card" style="margin:0;">
+          <div class="card-head"><h3 class="card-title">12-Week Consistency Heatmap</h3></div>
+          <div id="study-heatmap"></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-head"><h3 class="card-title">Last 7 Days Study Hours</h3></div>
+          <div id="study-7d-chart"></div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-head"><h3 class="card-title">Study Hours Log</h3></div>
+        <div id="study-hours-list" style="max-height:360px; overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 5: SYLLABUS -->
+    <div id="jee-syllabus" class="jee-sub" style="display:none;">
+      <div class="card">
+        <div class="card-head">
+          <div class="flex gap-2 wrap">
+            <button class="pill-btn active" id="syl-p" onclick="setSylSub('physics')">Physics</button>
+            <button class="pill-btn" id="syl-c" onclick="setSylSub('chemistry')">Chemistry</button>
+            <button class="pill-btn" id="syl-m" onclick="setSylSub('maths')">Maths</button>
+          </div>
+          <div class="flex gap-2 wrap">
+            <select class="select" id="syl-cls" style="width:auto; padding:6px 10px;" onchange="renderSyllabus()">
+              <option value="all">All Classes</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+            <input class="input" id="syl-search" placeholder="Search chapter..." style="width:170px; padding:6px 10px;" oninput="renderSyllabus()" />
+          </div>
+        </div>
+        <div id="syllabus-list"></div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 6: PRACTICE, TO-DO & COACH -->
+    <div id="jee-practice" class="jee-sub" style="display:none;">
+      <div class="card" style="background: linear-gradient(135deg, var(--card), var(--primary-soft));">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">🌿 Local Offline Coach</h3>
+            <p class="card-sub">Deterministic insights computed privately on your device</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="copyAICoachPrompt()">📋 Copy AI Coach Prompt</button>
+        </div>
+        <div id="local-coach-body" class="grid grid-2"></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card" style="margin:0;">
+          <div class="card-head">
+            <h3 class="card-title">Practice Log</h3>
+            <span class="badge badge-sage" id="prac-total-badge">0 Qs</span>
+          </div>
+          <form onsubmit="addPracticeLog(event)" class="form-grid mb-3">
+            <div class="field">
+              <label>Subject</label>
+              <select class="select" id="pr-sub" onchange="populatePracChapters()">
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="maths">Maths</option>
+              </select>
+            </div>
+            <div class="field"><label>Chapter</label><select class="select" id="pr-chap"></select></div>
+            <div class="field"><label>Questions</label><input class="input" type="number" min="1" id="pr-qs" required value="20" /></div>
+            <div class="field"><label>Date</label><input class="input" type="date" id="pr-date" required /></div>
+            <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary btn-sm">+ Log Questions</button></div>
+          </form>
+          <div id="prac-logs-list" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="card-head"><h3 class="card-title">Subject Totals</h3></div>
+          <div id="prac-subj-totals" class="mb-3"></div>
+          <div class="text-xs font-bold text-muted mb-2">By Chapter</div>
+          <div id="prac-chap-totals" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-4">
+        <div class="card" style="margin:0;">
+          <div class="card-head">
+            <h3 class="card-title">Backlogs</h3>
+            <span class="badge badge-sage" id="bl-streak-badge">No-Backlog Streak: 0d</span>
+          </div>
+          <div class="pill-bar" style="margin-bottom:10px;">
+            <button class="pill-btn active" id="blf-all" onclick="setBacklogFilter('all')">All</button>
+            <button class="pill-btn" id="blf-calendar" onclick="setBacklogFilter('calendar')">From Calendar</button>
+            <button class="pill-btn" id="blf-manual" onclick="setBacklogFilter('manual')">Manual</button>
+            <button class="pill-btn" id="blf-done" onclick="setBacklogFilter('done')">Completed</button>
+          </div>
+          <form onsubmit="addBacklog(event)" class="flex gap-2 wrap mb-3">
+            <input class="input" id="bl-title" required placeholder="Backlog item..." style="flex:1; min-width:140px;" />
+            <select class="select" id="bl-sub" style="width:105px;"><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="maths">Maths</option></select>
+            <button type="submit" class="btn btn-soft btn-sm">+ Add</button>
+          </form>
+          <div id="backlogs-list"></div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <div class="card-head">
+            <h3 class="card-title">JEE To-Do List</h3>
+            <div class="flex gap-2">
+              <button class="pill-btn active" id="tdf-all" onclick="setTodoFilter('all')">All</button>
+              <button class="pill-btn" id="tdf-open" onclick="setTodoFilter('open')">Open</button>
+              <button class="pill-btn" id="tdf-done" onclick="setTodoFilter('done')">Done</button>
+            </div>
+          </div>
+          <form onsubmit="addJeeTodo(event)" class="flex gap-2 wrap mb-3">
+            <input class="input" id="jtd-title" required placeholder="Add JEE task..." style="flex:1; min-width:140px;" />
+            <select class="select" id="jtd-sub" style="width:105px;"><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="maths">Maths</option></select>
+            <button type="submit" class="btn btn-soft btn-sm">+ Add</button>
+          </form>
+          <div id="jee-todos-list" style="max-height:280px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== MOBILE BOTTOM NAV ==================== -->
+<nav class="mobile-nav" id="mobile-nav">
+  <button class="mob-btn active" data-tab="today"><span class="ico">🌿</span>Today</button>
+  <button class="mob-btn" data-tab="habits"><span class="ico">✓</span>Habits</button>
+  <button class="mob-btn" data-tab="voice"><span class="ico">🎙️</span>Voice</button>
+  <button class="mob-btn" data-tab="reading"><span class="ico">📖</span>Reading</button>
+  <button class="mob-btn" data-tab="jee"><span class="ico">📐</span>JEE Prep</button>
+</nav>
+
+<!-- ==================== MODALS ==================== -->
+<!-- 1. Urge SOS Breathing Modal -->
+<div class="modal-bg" id="modal-sos">
+  <div class="modal">
+    <div class="flex-between mb-2">
+      <h3 class="card-title">🫧 Pause &amp; Breathe</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeSOSModal()">✕</button>
+    </div>
+    <p class="text-xs text-muted mb-3">Urges rise like a wave and pass within 10–15 minutes. Just breathe through it.</p>
+    <div class="breath-box">
+      <div class="breath-circle" id="sos-circle">Ready</div>
+      <div class="text-xs text-muted mt-3">4-4-4-4 Box Breathing · <span id="sos-timer" class="tabular">00:00</span></div>
+      <button class="btn btn-primary btn-sm mt-3" id="sos-toggle" onclick="toggleBreathing()">Start Breathing</button>
+    </div>
+    <div class="row-item"><span class="text-sm">💧 Drink a glass of cold water right now.</span></div>
+    <div class="row-item"><span class="text-sm">🚶 Step away from your screen for 3 minutes.</span></div>
+    <div class="row-item"><span class="text-sm">🎙️ Record a 1-minute voice note to clear your head.</span></div>
+  </div>
+</div>
+
+<!-- 2. Gentle Slip / Trigger Log Modal -->
+<div class="modal-bg" id="modal-slip">
+  <div class="modal">
+    <div class="flex-between mb-2">
+      <h3 class="card-title">Gentle Reset (No Guilt)</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-slip')">✕</button>
+    </div>
+    <p class="text-xs text-muted mb-3">A slip is just data. Noting what triggered it helps you protect your peace next time.</p>
+    <div class="flex gap-2 wrap mb-3">
+      <button class="pill-btn" onclick="pickTrigger('Boredom')">Boredom</button>
+      <button class="pill-btn" onclick="pickTrigger('Stress')">Stress</button>
+      <button class="pill-btn" onclick="pickTrigger('Late Night')">Late Night</button>
+      <button class="pill-btn" onclick="pickTrigger('Phone in Bed')">Phone in Bed</button>
+      <button class="pill-btn" onclick="pickTrigger('Fatigue')">Fatigue</button>
+    </div>
+    <input class="input mb-2" id="slip-trigger" placeholder="Trigger (optional)" />
+    <input class="input mb-3" id="slip-note" placeholder="Short note to yourself (optional)" />
+    <div class="flex gap-2" style="justify-content:flex-end;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-slip')">Cancel</button>
+      <button class="btn btn-accent btn-sm" onclick="confirmSlipReset()">Reset &amp; Begin Fresh</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Settings & Cross-Device Cloud Sync Modal -->
+<div class="modal-bg" id="modal-settings">
+  <div class="modal">
+    <div class="flex-between mb-3">
+      <h3 class="card-title">⚙️ Settings &amp; Cloud Sync</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-settings')">✕</button>
+    </div>
+
+    <!-- Cross-Device Cloud Sync (Multi-Provider + Anti-Wipe Protection) -->
+    <div class="card-soft mb-3">
+      <div class="flex-between wrap gap-2 mb-2">
+        <div class="font-bold text-sm">☁️ Cross-Device Cloud Sync</div>
+        <span class="badge badge-muted" id="sync-modal-badge">Disconnected</span>
+      </div>
+      <p class="text-xs text-muted mb-2">Syncs habits, wellness, reading, JEE Prep &amp; schedule across devices with <strong>anti-wipe protection</strong>. <strong>Voice recordings stay strictly on this device.</strong></p>
+
+      <div class="field mb-2">
+        <label>Sync Provider</label>
+        <select class="select" id="sync-provider-in" onchange="onSyncProviderChange()">
+          <option value="jsonbin">JSONBin.io (Easiest — 1 API Key, ~30 sec setup)</option>
+          <option value="firebase">Firebase Realtime DB (Best — Unlimited &amp; Instant)</option>
+          <option value="gist">GitHub Gist (Classic or Fine-Grained PAT)</option>
+        </select>
+      </div>
+      <div class="text-xs text-muted mb-2" id="sync-provider-hint"></div>
+
+      <div class="form-grid mb-2">
+        <div class="field">
+          <label id="sync-token-lbl">API Key / Secret</label>
+          <div class="flex gap-2">
+            <input class="input" type="password" id="sync-token-in" placeholder="Paste key..." onchange="saveSyncInputs()" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleTokenVis()" id="sync-eye-btn" title="Show/Hide Key">👁️</button>
+          </div>
+        </div>
+        <div class="field">
+          <label id="sync-vault-lbl">Vault ID</label>
+          <input class="input" id="sync-vault-in" placeholder="Leave blank to create new vault" onchange="saveSyncInputs()" />
+        </div>
+      </div>
+
+      <div id="sync-error-box" class="card-soft mb-2" style="display:none; background:var(--danger-soft); border-color:rgba(184,82,74,0.3); color:var(--danger); font-size:12px;"></div>
+
+      <div id="sync-setup-actions" class="flex gap-2 wrap mb-2">
+        <button class="btn btn-primary btn-sm" id="sync-create-btn" onclick="createSyncVaultAndPush()">✨ Create Private Vault &amp; Push</button>
+        <button class="btn btn-soft btn-sm" onclick="connectExistingVault()">🔗 Connect Existing Vault</button>
+      </div>
+
+      <div id="sync-connected-actions" style="display:none;">
+        <div class="flex gap-2 wrap mb-2">
+          <button class="btn btn-primary btn-sm" onclick="smartSync(false)">↻ Smart Sync</button>
+          <button class="btn btn-soft btn-sm" onclick="pushToCloud(false)">↑ Push to Cloud</button>
+          <button class="btn btn-outline btn-sm" onclick="requestPullConfirm()">↓ Pull from Cloud</button>
+          <button class="btn btn-outline btn-sm" onclick="copyPairingString()">📋 Copy Pairing String</button>
+          <button class="btn btn-danger btn-sm" onclick="disconnectSync()">Disconnect</button>
+        </div>
+        <div id="sync-pull-confirm" class="card-soft mb-2" style="display:none; background:var(--amber-soft); border-color:rgba(181,129,62,0.35);">
+          <div class="text-xs mb-2"><strong>Overwrite local data with cloud?</strong> Your local Voice Journal recordings will remain untouched.</div>
+          <div class="flex gap-2">
+            <button class="btn btn-primary btn-sm" onclick="confirmPullFromCloud()">Yes, Pull from Cloud</button>
+            <button class="btn btn-outline btn-sm" onclick="cancelPullConfirm()">Cancel</button>
+          </div>
+        </div>
+        <label class="flex gap-2 text-xs mt-2" style="align-items:center; cursor:pointer;">
+          <input type="checkbox" id="sync-auto-chk" onchange="toggleAutoSync(this.checked)" />
+          Auto-Sync (2.5s debounced push on changes + sync on load &amp; tab focus)
+        </label>
+      </div>
+
+      <div style="border-top:1px solid var(--border); margin-top:10px; padding-top:10px;">
+        <div class="text-xs font-bold text-muted mb-2">Link a 2nd Device in One Step</div>
+        <div class="flex gap-2">
+          <input class="input" id="sync-pair-in" placeholder="Paste Pairing String from your 1st device..." style="font-size:12px;" />
+          <button class="btn btn-soft btn-sm" onclick="applyPairingString()">Paste &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wellness & Calendar Settings -->
+    <div class="field mb-3">
+      <label>Private Label for Clean Streak</label>
+      <div class="flex gap-2">
+        <input class="input" id="set-clean-label" />
+        <button class="btn btn-soft btn-sm" onclick="saveCleanLabel()">Save</button>
+      </div>
+    </div>
+
+    <div class="card-soft mb-3">
+      <div class="font-bold text-sm mb-2">Calendar → JEE Backlog Auto-Sync</div>
+      <label class="flex gap-2 text-xs mb-2" style="align-items:center; cursor:pointer;">
+        <input type="checkbox" id="set-auto-bl-chk" onchange="updateAutoBacklogSettings(true)" />
+        Automatically move unchecked past schedule tasks to JEE Backlog
+      </label>
+      <select class="select" id="set-auto-bl-mode" style="font-size:12px; padding:6px 10px;" onchange="updateAutoBacklogSettings(true)">
+        <option value="midnight">After midnight (next day)</option>
+        <option value="block_end">After time block ends (same day)</option>
+      </select>
+    </div>
+
+    <!-- Backup & Restore -->
+    <div style="border-top:1px solid var(--border); padding-top:14px;">
+      <div class="font-bold text-sm mb-2">Local Backup &amp; Restore</div>
+      <div class="flex gap-2 wrap mb-2">
+        <button class="btn btn-primary btn-sm" onclick="exportBackup()">⬇️ Export Full Backup (.json)</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          ⬆️ Import Backup / JEETrack (.json)
+          <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+        </label>
+        <button class="btn btn-soft btn-sm" onclick="requestRestoreOriginal()">🔄 Restore Original JEETrack + Calendar</button>
+      </div>
+      <div id="restore-orig-confirm" class="card-soft mt-2" style="display:none; background:var(--amber-soft); border-color:rgba(181,129,62,0.35);">
+        <div class="text-xs mb-2"><strong>Restore your original 13 mock tests, 20 study hour logs, 89 syllabus chapters, 11 practice logs &amp; 54 calendar blocks?</strong> Your habits, health logs, and voice recordings will stay safe.</div>
+        <div class="flex gap-2">
+          <button class="btn btn-primary btn-sm" onclick="confirmRestoreOriginal()">Yes, Restore Data</button>
+          <button class="btn btn-outline btn-sm" onclick="cancelRestoreOriginal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   1. LOCAL TIMEZONE DATE HELPER & UTILITIES (IST SAFE)
+   ===================================================================== */
+function getLocalDateStr(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+/* =====================================================================
+   2. RESTORED JEETRACK BACKUP (jeetrack-backup-2026-12-24.json)
+   ===================================================================== */
+const JEETRACK_RESTORED = {
+  "tests": [
+    {"id":1790181052312,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-04-27","total":252,"max":300,"physics":92,"chemistry":75,"maths":85,"notes":"allen 1st confidence boost"},
+    {"id":1790181121204,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-06-01","total":166,"max":300,"physics":78,"chemistry":56,"maths":32,"notes":"allen 2"},
+    {"id":1790181435129,"exam":"advanced","session":null,"paper":"p1","type":"partial","date":"2026-04-27","total":133,"max":189,"physics":41,"chemistry":55,"maths":37,"notes":""},
+    {"id":1790181476071,"exam":"advanced","session":null,"paper":"p1","type":"partial","date":"2026-06-01","total":111,"max":189,"physics":46,"chemistry":33,"maths":32,"notes":""},
+    {"id":1790181506919,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-07-06","total":186,"max":300,"physics":82,"chemistry":56,"maths":48,"notes":""},
+    {"id":1790181548979,"exam":"advanced","session":null,"paper":"p1","type":"partial","date":"2026-07-06","total":82,"max":189,"physics":33,"chemistry":35,"maths":14,"notes":""},
+    {"id":1790181574792,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-08-10","total":166,"max":300,"physics":55,"chemistry":44,"maths":67,"notes":""},
+    {"id":1790181625523,"exam":"advanced","session":null,"paper":"p1","type":"partial","date":"2026-08-10","total":66,"max":189,"physics":20,"chemistry":21,"maths":25,"notes":""},
+    {"id":1790181677684,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-09-14","total":175,"max":300,"physics":58,"chemistry":65,"maths":52,"notes":""},
+    {"id":1790181712426,"exam":"advanced","session":null,"paper":"p1","type":"partial","date":"2026-09-14","total":94,"max":189,"physics":28,"chemistry":30,"maths":36,"notes":""},
+    {"id":1791791247407,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-10-12","total":161,"max":300,"physics":71,"chemistry":42,"maths":48,"notes":"mock test from exam goal "},
+    {"id":1798052003132,"exam":"mains","session":null,"paper":null,"type":"partial","date":"2026-11-30","total":208,"max":300,"physics":77,"chemistry":65,"maths":66,"notes":""},
+    {"id":1798052063544,"exam":"advanced","session":null,"paper":"p1","type":"partial","date":"2026-11-30","total":82,"max":189,"physics":36,"chemistry":12,"maths":34,"notes":""}
+  ],
+  "hours": [
+    {"id":1790260182683,"date":"2026-09-24","subject":"maths","lecture":1,"practice":0,"revision":0,"total":1,"source":"manual"},
+    {"id":1790246057319,"date":"2026-09-24","subject":"physics","lecture":0,"practice":1.17,"revision":0,"total":1.17,"source":"manual"},
+    {"id":1790233557925,"date":"2026-09-24","subject":"maths","lecture":0,"practice":0.3,"revision":0,"total":0.3,"source":"manual"},
+    {"id":1790237666386,"date":"2026-09-24","subject":"maths","lecture":0,"practice":1.08,"revision":0,"total":1.08,"source":"manual"},
+    {"id":1790351259210,"date":"2026-09-25","subject":"physics","lecture":0,"practice":1.5,"revision":0,"total":1.5,"source":"manual"},
+    {"id":1790351267415,"date":"2026-09-25","subject":"chemistry","lecture":0,"practice":1.5,"revision":0,"total":1.5,"source":"manual"},
+    {"id":1790351273760,"date":"2026-09-25","subject":"maths","lecture":0,"practice":1.5,"revision":0,"total":1.5,"source":"manual"},
+    {"id":1790402609713,"date":"2026-09-26","subject":"physics","lecture":1.75,"practice":0,"revision":0,"total":1.75,"source":"manual"},
+    {"id":1790402622127,"date":"2026-09-26","subject":"chemistry","lecture":1.75,"practice":0,"revision":0,"total":1.75,"source":"manual"},
+    {"id":1790402632943,"date":"2026-09-26","subject":"maths","lecture":1.75,"practice":1.5,"revision":0,"total":3.3,"source":"manual"},
+    {"id":1790489690849,"date":"2026-09-27","subject":"physics","lecture":1.78,"practice":1,"revision":0,"total":2.8,"source":"manual"},
+    {"id":1790489703426,"date":"2026-09-27","subject":"chemistry","lecture":1.78,"practice":0,"revision":0,"total":1.78,"source":"manual"},
+    {"id":1790489710650,"date":"2026-09-27","subject":"maths","lecture":1.78,"practice":1.5,"revision":0,"total":3.3,"source":"manual"},
+    {"id":1790572786464,"date":"2026-09-28","subject":"physics","lecture":0,"practice":1.5,"revision":0,"total":1.5,"source":"manual"},
+    {"id":1791821359143,"date":"2026-10-12","subject":"chemistry","lecture":0,"practice":0,"revision":1.5,"source":"manual"},
+    {"id":1798052003134,"date":"2026-11-30","subject":"mixed","lecture":0,"practice":0,"revision":0,"total":3,"testTime":3,"source":"test","label":"JEE Mains Partial — 30 Nov 26"},
+    {"id":1798052063547,"date":"2026-11-30","subject":"mixed","lecture":0,"practice":0,"revision":0,"total":3,"testTime":3,"source":"test","label":"JEE Advanced Partial — 30 Nov 26"},
+    {"id":1798101836129,"date":"2026-12-24","subject":"chemistry","lecture":0.75,"practice":0.25,"revision":0,"total":1,"source":"manual"},
+    {"id":1798108137153,"date":"2026-12-24","subject":"chemistry","lecture":0.42,"practice":0,"revision":0,"total":0.42,"source":"manual"},
+    {"id":1798118618076,"date":"2026-12-24","subject":"maths","lecture":0,"practice":0.25,"revision":0,"total":0.25,"source":"manual"}
+  ],
+  "backlogs": [
+    {"id":1790355428432,"title":"Qb basic maths","subject":"physics","priority":"high","due":"","details":"","done":true,"addedDate":"2026-09-25","doneDate":"2026-09-25"}
+  ],
+  "todos": [
+    {"id":1790355565836,"title":"10 sl adv pyq","subject":"maths","priority":"high","done":true,"addedDate":"2026-09-25","doneDate":"2026-09-26"},
+    {"id":1790182085085,"title":"nlm qb 30 que part 2","subject":"physics","priority":"high","done":true,"addedDate":"2026-09-23","doneDate":"2026-10-10"},
+    {"id":1790182100932,"title":"learn chem bonding","subject":"chemistry","priority":"high","done":true,"addedDate":"2026-09-23","doneDate":"2026-10-10"},
+    {"id":1790182148366,"title":"note complete","subject":"chemistry","priority":"low","done":true,"addedDate":"2026-09-23","doneDate":"2026-10-10"},
+    {"id":1790182155351,"title":"note complete","subject":"maths","priority":"low","done":true,"addedDate":"2026-09-23","doneDate":"2026-10-10"},
+    {"id":1790269898107,"title":"Nlm 25 que sbt level 2","subject":"physics","priority":"high","done":true,"addedDate":"2026-09-24","doneDate":"2026-09-25"},
+    {"id":1790269913708,"title":"Gas laws 30 pyq","subject":"chemistry","priority":"high","done":true,"addedDate":"2026-09-24","doneDate":"2026-09-25"},
+    {"id":1790182118458,"title":"trig que bank 30 que","subject":"maths","priority":"high","done":true,"addedDate":"2026-09-23","doneDate":"2026-10-10"},
+    {"id":1790182130565,"title":"notes complete","subject":"physics","priority":"low","done":true,"addedDate":"2026-09-23","doneDate":"2026-10-10"}
+  ],
+  "upcoming": [
+    {"id":1790180942814,"exam":"mains","session":"sst","type":"partial","date":"2026-10-18","venue":"allen","notes":""}
+  ],
+  "syllabus": {
+    "physics": [
+      {"id":101,"name":"Units and Measurements","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":102,"name":"Mathematical Tools","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":103,"name":"Motion in 1 Dimension","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":104,"name":"Motion in 2 Dimension","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":105,"name":"Laws of Motion","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":106,"name":"Work Power Energy","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":107,"name":"Center of Mass & Collision","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":108,"name":"Rotational Motion","theory":true,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":109,"name":"Gravitation","theory":false,"practice":false,"class":"11","unit":"Mechanics 1"},
+      {"id":110,"name":"Mechanical Properties of Solids","theory":false,"practice":false,"class":"11","unit":"Mechanics 2"},
+      {"id":111,"name":"Mechanical Properties of Fluids","theory":true,"practice":false,"class":"11","unit":"Mechanics 2"},
+      {"id":112,"name":"Oscillations","theory":false,"practice":false,"class":"11","unit":"Mechanics 2"},
+      {"id":113,"name":"Waves and Sound","theory":false,"practice":false,"class":"11","unit":"Mechanics 2"},
+      {"id":114,"name":"Thermal Properties of Matter","theory":true,"practice":false,"class":"11","unit":"Thermodynamics"},
+      {"id":115,"name":"Thermodynamics","theory":false,"practice":false,"class":"11","unit":"Thermodynamics"},
+      {"id":116,"name":"Kinetic Theory of Gases","theory":false,"practice":false,"class":"11","unit":"Thermodynamics"},
+      {"id":117,"name":"Electric Charges and Fields","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":118,"name":"Electrostatic Potential and Capacitance","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":119,"name":"Current Electricity","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":120,"name":"Moving Charges and Magnetism","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":121,"name":"Magnetism and Matter","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":122,"name":"Electromagnetic Induction","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":123,"name":"Alternating Current","theory":false,"practice":false,"class":"12","unit":"Electromagnetism"},
+      {"id":124,"name":"Ray Optics","theory":false,"practice":false,"class":"12","unit":"Optics"},
+      {"id":125,"name":"Wave Optics","theory":false,"practice":false,"class":"12","unit":"Optics"},
+      {"id":126,"name":"Dual Nature of Matter","theory":false,"practice":false,"class":"12","unit":"Modern Physics"},
+      {"id":127,"name":"Atomic Physics","theory":false,"practice":false,"class":"12","unit":"Modern Physics"},
+      {"id":128,"name":"Nuclear Physics","theory":false,"practice":false,"class":"12","unit":"Modern Physics"},
+      {"id":129,"name":"Electromagnetic Waves","theory":false,"practice":false,"class":"12","unit":"Miscellaneous Physics"},
+      {"id":130,"name":"Semiconductor","theory":false,"practice":false,"class":"12","unit":"Miscellaneous Physics"}
+    ],
+    "chemistry": [
+      {"id":201,"name":"Some Basic Concepts of Chemistry","theory":true,"practice":false,"section":"physical","class":"11","unit":"Physical Chemistry"},
+      {"id":202,"name":"Structure of Atom","theory":true,"practice":false,"section":"physical","class":"11","unit":"Physical Chemistry"},
+      {"id":203,"name":"Thermodynamics","theory":true,"practice":false,"section":"physical","class":"11","unit":"Physical Chemistry"},
+      {"id":204,"name":"Chemical Equilibrium","theory":true,"practice":false,"section":"physical","class":"11","unit":"Physical Chemistry"},
+      {"id":205,"name":"Ionic Equilibrium","theory":true,"practice":false,"section":"physical","class":"11","unit":"Physical Chemistry"},
+      {"id":206,"name":"Redox Reactions","theory":true,"practice":false,"section":"physical","class":"11","unit":"Physical Chemistry"},
+      {"id":207,"name":"Classification of Elements","theory":true,"practice":false,"section":"inorganic","class":"11","unit":"Inorganic Chemistry"},
+      {"id":208,"name":"Chemical Bonding and Molecular Structure","theory":true,"practice":false,"section":"inorganic","class":"11","unit":"Inorganic Chemistry"},
+      {"id":209,"name":"p Block Elements","theory":false,"practice":false,"section":"inorganic","class":"11","unit":"Inorganic Chemistry"},
+      {"id":210,"name":"Hydrogen","theory":false,"practice":false,"section":"inorganic","class":"11","unit":"Inorganic Chemistry","adv":true},
+      {"id":211,"name":"s Block Elements","theory":false,"practice":false,"section":"inorganic","class":"11","unit":"Inorganic Chemistry","adv":true},
+      {"id":212,"name":"General Organic Chemistry","theory":true,"practice":false,"section":"organic","class":"11","unit":"Organic Chemistry"},
+      {"id":213,"name":"Hydrocarbons","theory":false,"practice":false,"section":"organic","class":"11","unit":"Organic Chemistry"},
+      {"id":214,"name":"Solutions","theory":false,"practice":false,"section":"physical","class":"12","unit":"Physical Chemistry"},
+      {"id":215,"name":"Electrochemistry","theory":false,"practice":false,"section":"physical","class":"12","unit":"Physical Chemistry"},
+      {"id":216,"name":"Chemical Kinetics","theory":false,"practice":false,"section":"physical","class":"12","unit":"Physical Chemistry"},
+      {"id":217,"name":"Surface Chemistry","theory":false,"practice":false,"section":"physical","class":"12","unit":"Physical Chemistry","adv":true},
+      {"id":218,"name":"Solid State","theory":false,"practice":false,"section":"physical","class":"12","unit":"Physical Chemistry","adv":true},
+      {"id":219,"name":"d and f Block Elements","theory":false,"practice":false,"section":"inorganic","class":"12","unit":"Inorganic Chemistry"},
+      {"id":220,"name":"Coordination Compounds","theory":false,"practice":false,"section":"inorganic","class":"12","unit":"Inorganic Chemistry"},
+      {"id":221,"name":"p Block Elements (12th)","theory":false,"practice":false,"section":"inorganic","class":"12","unit":"Inorganic Chemistry"},
+      {"id":222,"name":"Practical Chemistry","theory":false,"practice":false,"section":"inorganic","class":"12","unit":"Inorganic Chemistry"},
+      {"id":223,"name":"General Principles & Isolation of Metals","theory":false,"practice":false,"section":"inorganic","class":"12","unit":"Inorganic Chemistry","adv":true},
+      {"id":224,"name":"Haloalkanes and Haloarenes","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry"},
+      {"id":225,"name":"Alcohols Phenols and Ethers","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry"},
+      {"id":226,"name":"Aldehydes Ketones","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry"},
+      {"id":227,"name":"Carboxylic Acids Derivatives","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry"},
+      {"id":228,"name":"Amines","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry"},
+      {"id":229,"name":"Biomolecules","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry"},
+      {"id":230,"name":"Polymers","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry","adv":true},
+      {"id":231,"name":"Chemistry in Everyday Life","theory":false,"practice":false,"section":"organic","class":"12","unit":"Organic Chemistry","adv":true}
+    ],
+    "maths": [
+      {"id":301,"name":"Quadratic Equation","theory":true,"practice":false,"class":"11","unit":"Algebra"},
+      {"id":302,"name":"Complex Numbers","theory":false,"practice":false,"class":"11","unit":"Algebra"},
+      {"id":303,"name":"Permutations and Combinations","theory":true,"practice":false,"class":"11","unit":"Algebra"},
+      {"id":304,"name":"Binomial Theorem","theory":true,"practice":false,"class":"11","unit":"Algebra"},
+      {"id":305,"name":"Sequences and Series","theory":true,"practice":false,"class":"11","unit":"Algebra"},
+      {"id":306,"name":"Statistics","theory":false,"practice":false,"class":"11","unit":"Algebra"},
+      {"id":307,"name":"Trigonometric Functions","theory":true,"practice":false,"class":"11","unit":"Trigonometry"},
+      {"id":308,"name":"Triangle","theory":true,"practice":false,"class":"11","unit":"Trigonometry","adv":true},
+      {"id":309,"name":"Straight Lines","theory":true,"practice":false,"class":"11","unit":"Coordinate Geometry"},
+      {"id":310,"name":"Circle","theory":false,"practice":false,"class":"11","unit":"Coordinate Geometry"},
+      {"id":311,"name":"Parabola","theory":false,"practice":false,"class":"11","unit":"Coordinate Geometry"},
+      {"id":312,"name":"Ellipse","theory":false,"practice":false,"class":"11","unit":"Coordinate Geometry"},
+      {"id":313,"name":"Hyperbola","theory":false,"practice":false,"class":"11","unit":"Coordinate Geometry"},
+      {"id":314,"name":"Limits and Derivatives","theory":false,"practice":false,"class":"11","unit":"Calculus"},
+      {"id":315,"name":"Matrices","theory":false,"practice":false,"class":"12","unit":"Algebra"},
+      {"id":316,"name":"Determinants","theory":false,"practice":false,"class":"12","unit":"Algebra"},
+      {"id":317,"name":"Probability","theory":false,"practice":false,"class":"12","unit":"Algebra"},
+      {"id":318,"name":"Inverse Trigonometric Functions","theory":false,"practice":false,"class":"12","unit":"Trigonometry"},
+      {"id":319,"name":"Sets Relations & Functions","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":320,"name":"Continuity and Differentiability","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":321,"name":"Method of Differentiation","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":322,"name":"Applications of Derivatives","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":323,"name":"Indefinite Integration","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":324,"name":"Definite Integration","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":325,"name":"Application of Integrals","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":326,"name":"Differential Equations","theory":false,"practice":false,"class":"12","unit":"Calculus"},
+      {"id":327,"name":"Vector Algebra","theory":false,"practice":false,"class":"12","unit":"Vectors & 3D"},
+      {"id":328,"name":"Three Dimensional Geometry","theory":false,"practice":false,"class":"12","unit":"Vectors & 3D"}
+    ]
+  },
+  "practiceLogs": [
+    {"id":1790351310822,"subject":"physics","chapterId":105,"chapterName":"Laws of Motion","questions":20,"date":"2026-09-25"},
+    {"id":1790351363021,"subject":"chemistry","chapterId":202,"chapterName":"Structure of Atom","questions":20,"date":"2026-09-25"},
+    {"id":1790237691369,"subject":"maths","chapterId":307,"chapterName":"Trigonometric Functions","questions":20,"date":"2026-09-24"},
+    {"id":1790246141513,"subject":"physics","chapterId":105,"chapterName":"Laws of Motion","questions":10,"date":"2026-09-24"},
+    {"id":1790351373832,"subject":"maths","chapterId":301,"chapterName":"Quadratic Equation","questions":20,"date":"2026-09-25"},
+    {"id":1790420543014,"subject":"maths","chapterId":309,"chapterName":"Straight Lines","questions":10,"date":"2026-09-26"},
+    {"id":1790524325995,"subject":"physics","chapterId":101,"chapterName":"Units and Measurements","questions":20,"date":"2026-09-27"},
+    {"id":1790567702635,"subject":"chemistry","chapterId":201,"chapterName":"Some Basic Concepts of Chemistry","questions":20,"date":"2026-09-27"},
+    {"id":1790572798587,"subject":"physics","chapterId":103,"chapterName":"Motion in 1 Dimension","questions":20,"date":"2026-09-28"},
+    {"id":1790576652416,"subject":"physics","chapterId":104,"chapterName":"Motion in 2 Dimension","questions":15,"date":"2026-09-28"},
+    {"id":1790519764841,"subject":"maths","chapterId":319,"chapterName":"Sets Relations & Functions","questions":20,"date":"2026-09-27"}
+  ]
+};
+
+/* =====================================================================
+   3. RESTORED SYNCED GOOGLE CALENDAR EVENTS (54 BLOCKS, DEC 22 – JAN 3)
+   ===================================================================== */
+const INITIAL_SCHEDULE = [
+  {id:'gc1',date:'2026-12-22',time:'All Day',title:'GOC 1-shot Full',subject:'chemistry',done:false},
+  {id:'gc2',date:'2026-12-22',time:'All Day',title:'30 Que from MS Chouhan',subject:'chemistry',done:false},
+  {id:'gc3',date:'2026-12-23',time:'All Day',title:'Ellipse & Hyperbola 1-shot (Ellipse Full, Hyperbola Half)',subject:'maths',done:false},
+  {id:'gc4',date:'2026-12-23',time:'All Day',title:'Hyperbola Half 1 & 4(a)',subject:'maths',done:false},
+  {id:'gc5',date:'2026-12-24',time:'15:00-17:00',title:'GOC One Shot (Part 1): Watch 00:00 - 02:00 (Basics, Bond Cleavage, Inductive Effect) + Short Notes',subject:'chemistry',done:false},
+  {id:'gc6',date:'2026-12-24',time:'17:30-20:00',title:'Parabola Practice: Solve 30 Qs (Allen Module Ex-1 / JEE Main PYQs)',subject:'maths',done:false},
+  {id:'gc7',date:'2026-12-24',time:'21:00-23:30',title:'GOC One Shot (Part 2): Watch 02:00 - 04:45 (Resonance, Stability Rules, Aromaticity)',subject:'chemistry',done:false},
+  {id:'gc8',date:'2026-12-25',time:'08:30-11:15',title:'GOC One Shot (Part 3): Finish 04:45 - 07:22 (Hyperconjugation, HOC/HOH, Acidic/Basic Strength, Ortho Effect)',subject:'chemistry',done:false},
+  {id:'gc9',date:'2026-12-25',time:'11:30-14:00',title:'GOC Practice: Solve 35 Qs from Allen Module Ex-1',subject:'chemistry',done:false},
+  {id:'gc10',date:'2026-12-25',time:'15:00-17:00',title:'Heat & Calorimetry (Part 1): Watch 00:00 - 02:00 of Thermal Properties One Shot',subject:'physics',done:false},
+  {id:'gc11',date:'2026-12-25',time:'17:30-20:00',title:'Ellipse Practice: Solve 30 Qs (Allen Module Ex-1 / JEE Main PYQs)',subject:'maths',done:false},
+  {id:'gc12',date:'2026-12-25',time:'21:00-23:30',title:'Heat & Calorimetry (Part 2): Finish 02:00 - 04:08 + Make Formula Sheet',subject:'physics',done:false},
+  {id:'gc13',date:'2026-12-26',time:'09:00-14:00',title:'Allen Classes',subject:'coaching',done:false},
+  {id:'gc14',date:'2026-12-26',time:'15:00-17:00',title:'Heat Transfer: Watch Eduniti (1h) + Physics Galaxy Checklist (51m) + Short Notes',subject:'physics',done:false},
+  {id:'gc15',date:'2026-12-26',time:'17:30-20:00',title:'Heat & Calorimetry Practice: Solve 30 Qs from Allen Module Ex-1',subject:'physics',done:false},
+  {id:'gc16',date:'2026-12-26',time:'21:00-23:30',title:'GOC Practice: Solve 30 Qs (Allen Module Ex-2 / JEE Main PYQs)',subject:'chemistry',done:false},
+  {id:'gc17',date:'2026-12-27',time:'08:30-11:15',title:'Isomerism One Shot (Part 1): Watch 00:00 - 03:20 at 1.25x (Structural, Tautomerism, GI, Conformational)',subject:'chemistry',done:false},
+  {id:'gc18',date:'2026-12-27',time:'11:30-14:00',title:'Isomerism Practice: Solve 30 Qs on Structural, Tautomerism, and GI',subject:'chemistry',done:false},
+  {id:'gc19',date:'2026-12-27',time:'15:00-17:00',title:'SHM Theory: Watch Oscillations One Shot 00:00 - 01:54:39 ONLY (Kinematics, Energy, Phasor)',subject:'physics',done:false},
+  {id:'gc20',date:'2026-12-27',time:'17:30-20:00',title:'Isomerism One Shot (Part 2): Finish 03:20 - 06:40 at 1.3x (Cyclohexane, Optical, R/S, Total Isomers)',subject:'chemistry',done:false},
+  {id:'gc21',date:'2026-12-27',time:'21:00-23:30',title:'SHM Practice: Solve 30 Qs (Equations, Energy, Graphs, and Phasor Diagrams Only)',subject:'physics',done:false},
+  {id:'gc22',date:'2026-12-28',time:'08:30-11:15',title:'KTG & Thermodynamics (Part 1): Watch 00:00 - 02:45 of One Shot + Short Notes',subject:'physics',done:false},
+  {id:'gc23',date:'2026-12-28',time:'11:30-14:00',title:'KTG & Thermodynamics (Part 2): Finish 02:45 - 05:05 (Processes, Graphs, Carnot)',subject:'physics',done:false},
+  {id:'gc24',date:'2026-12-28',time:'15:00-17:00',title:'Isomerism Practice: Solve 30 Qs on Optical Isomerism, R/S, and Stereoisomer Counting',subject:'chemistry',done:false},
+  {id:'gc25',date:'2026-12-28',time:'17:30-20:00',title:'KTG & Thermo Practice: Solve 35 Qs from Allen Module Ex-1',subject:'physics',done:false},
+  {id:'gc26',date:'2026-12-28',time:'21:00-23:30',title:"Hyperbola One Shot (Part 1): Watch 00:00 - 02:30 of NV Sir's Bounceback",subject:'maths',done:false},
+  {id:'gc27',date:'2026-12-29',time:'09:00-14:00',title:'Allen Classes',subject:'coaching',done:false},
+  {id:'gc28',date:'2026-12-29',time:'15:00-17:00',title:'Hyperbola One Shot (Part 2): Finish 02:30 - 05:41 at 1.5x Speed + Short Notes',subject:'maths',done:false},
+  {id:'gc29',date:'2026-12-29',time:'17:30-20:00',title:'Hyperbola Practice: Solve 30 Qs from Allen Module Ex-1',subject:'maths',done:false},
+  {id:'gc30',date:'2026-12-29',time:'21:00-23:30',title:"Heat Transfer Practice: Solve 30 Qs (Conduction, Radiation, Newton's Law of Cooling)",subject:'physics',done:false},
+  {id:'gc31',date:'2026-12-30',time:'08:30-11:15',title:'KTG & Thermodynamics: 35 Qs (Allen Ex-2 / JEE Main & Adv PYQs - Focus on P-V/T-V Graphs)',subject:'physics',done:false},
+  {id:'gc32',date:'2026-12-30',time:'11:30-14:00',title:'Parabola: 25-30 Qs (Allen Ex-2 / PYQs - Tangents, Normals, Focal Chord)',subject:'maths',done:false},
+  {id:'gc33',date:'2026-12-30',time:'15:00-17:00',title:'SHM: 25 Qs (Allen Ex-2 / PYQs - Energy & Phasor Problems Only)',subject:'physics',done:false},
+  {id:'gc34',date:'2026-12-30',time:'17:30-20:00',title:'GOC + Isomerism Mixed: 45 Qs (Acidic/Basic Strength, Aromaticity, Stereo Counting)',subject:'chemistry',done:false},
+  {id:'gc35',date:'2026-12-30',time:'21:00-23:30',title:'Ellipse: 25-30 Qs (Allen Ex-2 / PYQs - Auxiliary Circle, Tangent Properties)',subject:'maths',done:false},
+  {id:'gc36',date:'2026-12-31',time:'08:30-11:15',title:'Heat, Calorimetry & Heat Transfer: 35 Qs (Allen Ex-2 / JEE Adv PYQs)',subject:'physics',done:false},
+  {id:'gc37',date:'2026-12-31',time:'11:30-14:00',title:'Hyperbola: 25-30 Qs (Allen Ex-2 / PYQs - Asymptotes, Rectangular Hyperbola)',subject:'maths',done:false},
+  {id:'gc38',date:'2026-12-31',time:'15:00-17:00',title:'Conics Mixed Drill: 20-25 Qs Mixing Parabola, Ellipse, and Hyperbola (Common Tangents)',subject:'maths',done:false},
+  {id:'gc39',date:'2026-12-31',time:'17:30-20:00',title:'Isomerism: 30 Advanced-Level Qs (Tautomerism, Conformations, Pseudo-Chiral Centers)',subject:'chemistry',done:false},
+  {id:'gc40',date:'2026-12-31',time:'21:00-23:30',title:'Full Short-Notes Review: Read Through Every Short Note Made From Dec 24-29',subject:'mixed',done:false},
+  {id:'gc41',date:'2027-01-01',time:'08:30-11:30',title:'Self-Mock (JEE Main Pattern - 3 Hrs): 25 Qs Each From Physics, Chem, Maths (Recent PYQs, Timed)',subject:'mixed',done:false},
+  {id:'gc42',date:'2027-01-01',time:'11:45-14:00',title:'Mock Analysis: Note Every Conceptual Error, Silly Mistake, and Forgotten Formula',subject:'mixed',done:false},
+  {id:'gc43',date:'2027-01-01',time:'15:00-17:00',title:'Weak-Spot Repair (Physics): Re-Solve 20-25 Qs From Your Weakest Mock Topics',subject:'physics',done:false},
+  {id:'gc44',date:'2027-01-01',time:'17:30-20:00',title:'Weak-Spot Repair (Maths): 20-25 Medium/Hard Conics PYQs',subject:'maths',done:false},
+  {id:'gc45',date:'2027-01-01',time:'21:00-23:30',title:'Organic Rapid Revision: Re-Memorize GOC Orders (+I/-I, +M/-M, pKa) and Isomerism Exceptions',subject:'chemistry',done:false},
+  {id:'gc46',date:'2027-01-02',time:'08:30-11:15',title:'JEE Advanced Drill (Physics): 25-30 Multi-Correct & Integer Qs (Thermal Physics + SHM)',subject:'physics',done:false},
+  {id:'gc47',date:'2027-01-02',time:'11:30-14:00',title:'JEE Advanced Drill (Chemistry): 30 Multi-Correct & Integer Qs (GOC + Isomerism)',subject:'chemistry',done:false},
+  {id:'gc48',date:'2027-01-02',time:'15:00-17:00',title:'Error Log Review: Re-Attempt the Tricky/Wrong Questions Starred Over the Last 8 Days',subject:'mixed',done:false},
+  {id:'gc49',date:'2027-01-02',time:'17:30-20:00',title:'JEE Advanced Drill (Maths): 20-25 Multi-Correct & Integer Qs (Conic Sections)',subject:'maths',done:false},
+  {id:'gc50',date:'2027-01-02',time:'21:00-23:30',title:'Formula Sheet Drill: Physics Thermal + SHM Formulas, Maths Conics Tangent/Normal Table',subject:'mixed',done:false},
+  {id:'gc51',date:'2027-01-03',time:'08:30-11:15',title:'Final Revision (Physics & Chem): Read Short Notes + Review Starred Questions Only',subject:'mixed',done:false},
+  {id:'gc52',date:'2027-01-03',time:'11:30-14:00',title:'Final Revision (Maths): Conic Sections Property Table + 10-15 Starred Problems',subject:'maths',done:false},
+  {id:'gc53',date:'2027-01-03',time:'15:00-17:00',title:'Light Wrap-Up: Quick Glance at Any Remaining Weak Formulas (No New Topics)',subject:'mixed',done:false},
+  {id:'gc54',date:'2027-01-03',time:'17:00-22:30',title:'Rest & Reset: Pack Uniform + Allen ID Card/Form Number, Eat Dinner at 8, Sleep by 10:30 PM',subject:'wellness',done:false}
+];
+
+const QUOTES = [
+  "Quiet, steady steps always outlast frantic sprints.",
+  "You don't have to fix everything today—just show up for one small promise.",
+  "Rest is part of the work, not the opposite of it.",
+  "A calm mind solves harder problems than a rushed one.",
+  "Progress is built in ordinary, unglamorous 25-minute blocks."
+];
+
+/* =====================================================================
+   4. SEPARATED STORAGE KEYS (APP STATE vs SYNC CONFIG vs LOCAL VOICE)
+   ===================================================================== */
+const STORAGE_KEY = 'quiet_steps_state_v1';
+const SYNC_CONFIG_KEY = 'quiet_steps_sync_config_v1';
+const VOICE_META_KEY = 'quiet_steps_voice_meta_v1';
+const SYNC_FILENAME = 'quiet-steps-sync.json';
+
+function dataRichness(d) {
+  if (!d || typeof d !== 'object') return 0;
+  return (d.jee?.tests?.length || 0)
+    + (d.jee?.hours?.length || 0)
+    + (d.jee?.practiceLogs?.length || 0)
+    + (d.schedule?.length || 0);
+}
+
+function defaultState() {
+  const jt = deepClone(JEETRACK_RESTORED);
+  return {
+    lastModified: new Date().toISOString(),
+    theme: 'light',
+    dailyStudyGoal: 6,
+    readGoal: 15,
+    autoBacklog: true,
+    autoBacklogMode: 'midnight',
+    dismissedCalendarIds: [],
+    gcalEmbedUrl: '',
+    habits: [
+      { id: 'h1', name: 'Wake up on time', dates: [] },
+      { id: 'h2', name: '20 min movement / walk', dates: [] },
+      { id: 'h3', name: 'Eat healthy home meals', dates: [] },
+      { id: 'h4', name: 'JEE Study Session', dates: [] },
+      { id: 'h5', name: 'Read 10+ pages', dates: [] }
+    ],
+    cleanStreak: {
+      label: 'Personal Reset',
+      why: '',
+      blurred: false,
+      startDate: getLocalDateStr(),
+      checkedDates: [],
+      bestDays: 0,
+      resets: []
+    },
+    healthLogs: {},
+    dailyWins: {},
+    readingLogs: {},
+    books: [],
+    readingThoughts: [],
+    schedule: deepClone(INITIAL_SCHEDULE),
+    jee: {
+      tests: jt.tests,
+      hours: jt.hours,
+      backlogs: jt.backlogs,
+      todos: jt.todos,
+      upcoming: jt.upcoming,
+      syllabus: jt.syllabus,
+      practiceLogs: jt.practiceLogs,
+      backlogStreak: 0
+    }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const p = JSON.parse(raw);
+    const merged = {
+      ...defaultState(),
+      ...p,
+      cleanStreak: { ...defaultState().cleanStreak, ...(p.cleanStreak || {}) },
+      jee: { ...defaultState().jee, ...(p.jee || {}) }
+    };
+    // Auto-recover if previous blank build saved empty JEE & Schedule arrays
+    if (dataRichness(merged) === 0) {
+      const jt = deepClone(JEETRACK_RESTORED);
+      merged.schedule = deepClone(INITIAL_SCHEDULE);
+      merged.jee = {
+        ...merged.jee,
+        tests: jt.tests,
+        hours: jt.hours,
+        backlogs: jt.backlogs,
+        todos: jt.todos,
+        upcoming: jt.upcoming,
+        syllabus: jt.syllabus,
+        practiceLogs: jt.practiceLogs
+      };
+      merged.lastModified = new Date().toISOString();
+    }
+    return merged;
+  } catch (e) {
+    return defaultState();
+  }
+}
+let state = loadState();
+
+function loadSyncConfig() {
+  try {
+    const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+    const base = { provider:'jsonbin', token:'', vaultId:'', autoSync:true, lastSyncedAt:null, hasPendingSync:false, lastError:null };
+    if (!raw) return base;
+    const p = JSON.parse(raw);
+    // Backward compatibility with previous gistId field
+    if (p.gistId && !p.vaultId) { p.vaultId = p.gistId; p.provider = p.provider || 'gist'; }
+    return { ...base, ...p };
+  } catch (e) {
+    return { provider:'jsonbin', token:'', vaultId:'', autoSync:true, lastSyncedAt:null, hasPendingSync:false, lastError:null };
+  }
+}
+let syncConfig = loadSyncConfig();
+function saveSyncConfig() {
+  try { localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig)); } catch (e) {}
+}
+
+function loadVoiceMeta() {
+  try { return JSON.parse(localStorage.getItem(VOICE_META_KEY) || '[]'); }
+  catch (e) { return []; }
+}
+let voiceEntries = loadVoiceMeta();
+function saveVoiceMeta() {
+  try { localStorage.setItem(VOICE_META_KEY, JSON.stringify(voiceEntries)); } catch (e) {}
+}
+
+let syncInProgress = false;
+let autoPushTimer = null;
+
+function saveState(skipCloudSync = false) {
+  if (!skipCloudSync) state.lastModified = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { showToast('Storage nearly full — export a JSON backup.'); }
+  if (!skipCloudSync && isSyncConnected() && syncConfig.autoSync) scheduleAutoPush();
+}
+
+// IndexedDB for strictly local Voice Audio Blobs
+let audioDB = null;
+function initAudioDB() {
+  return new Promise(resolve => {
+    if (!window.indexedDB) return resolve(null);
+    const req = indexedDB.open('QuietStepsAudioDB', 1);
+    req.onupgradeneeded = e => {
+      if (!e.target.result.objectStoreNames.contains('recordings')) {
+        e.target.result.createObjectStore('recordings', { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = e => { audioDB = e.target.result; resolve(audioDB); };
+    req.onerror = () => resolve(null);
+  });
+}
+function dbPutAudio(id, blob) {
+  return new Promise((res, rej) => {
+    if (!audioDB) return rej(new Error('IndexedDB unavailable'));
+    const tx = audioDB.transaction('recordings', 'readwrite');
+    tx.objectStore('recordings').put({ id, blob });
+    tx.oncomplete = res; tx.onerror = rej;
+  });
+}
+function dbGetAudio(id) {
+  return new Promise(res => {
+    if (!audioDB) return res(null);
+    const tx = audioDB.transaction('recordings', 'readonly');
+    const req = tx.objectStore('recordings').get(id);
+    req.onsuccess = () => res(req.result ? req.result.blob : null);
+    req.onerror = () => res(null);
+  });
+}
+function dbDelAudio(id) {
+  return new Promise(res => {
+    if (!audioDB) return res();
+    const tx = audioDB.transaction('recordings', 'readwrite');
+    tx.objectStore('recordings').delete(id);
+    tx.oncomplete = res; tx.onerror = res;
+  });
+}
+
+/* =====================================================================
+   5. MULTI-PROVIDER CLOUD SYNC (JSONBIN.IO · FIREBASE · GITHUB GIST)
+      WITH ANTI-WIPE SAFEGUARD (TOKEN & VOICE NEVER UPLOADED)
+   ===================================================================== */
+const PROVIDER_META = {
+  jsonbin: {
+    hint: 'Sign in at jsonbin.io → API Keys → copy your X-Master-Key. Leave Bin ID blank on your 1st device and click Create.',
+    tokenLbl: 'JSONBin X-Master-Key',
+    tokenPh: '$2a$10$...',
+    vaultLbl: 'Private Bin ID (Auto-filled on 1st device)',
+    vaultPh: 'Leave blank to create new Bin',
+    createBtn: '✨ Create Private Bin & Push'
+  },
+  firebase: {
+    hint: 'In Firebase Console → Realtime Database → copy your Database URL (e.g. https://your-app-default-rtdb.firebaseio.com) and pick a private Secret Passphrase.',
+    tokenLbl: 'Private Secret Passphrase (Your Vault Name)',
+    tokenPh: 'e.g. my-secret-quietsteps-9482',
+    vaultLbl: 'Firebase Realtime Database URL',
+    vaultPh: 'https://your-project-default-rtdb.firebaseio.com',
+    createBtn: '✨ Connect Firebase & Push'
+  },
+  gist: {
+    hint: 'Use a GitHub Classic Token with "gist" scope (or Fine-Grained with Gists: Read & Write). Leave Gist ID blank on your 1st device.',
+    tokenLbl: 'GitHub Personal Access Token',
+    tokenPh: 'ghp_... or github_pat_...',
+    vaultLbl: 'Private Gist ID (Auto-filled on 1st device)',
+    vaultPh: 'Leave blank to create new Gist',
+    createBtn: '✨ Create Private Gist & Push'
+  }
+};
+
+function isSyncConnected() {
+  return !!(syncConfig.token && syncConfig.vaultId);
+}
+
+function getSyncedPayload() {
+  const payload = deepClone(state);
+  delete payload.voiceEntries;
+  delete payload.syncConfig;
+  delete payload.token;
+  payload.lastModified = state.lastModified || new Date().toISOString();
+  return payload;
+}
+
+function applySyncedPayload(remote) {
+  const merged = {
+    ...defaultState(),
+    ...remote,
+    cleanStreak: { ...defaultState().cleanStreak, ...(remote.cleanStreak || {}) },
+    jee: { ...defaultState().jee, ...(remote.jee || {}) }
+  };
+  merged.lastModified = remote.lastModified || new Date().toISOString();
+  state = merged;
+  saveState(true);
+  applyTheme();
+  renderActiveTab();
+}
+
+function onSyncProviderChange() {
+  const prov = document.getElementById('sync-provider-in').value;
+  syncConfig.provider = prov;
+  saveSyncConfig();
+  renderSyncProviderFields();
+}
+
+function renderSyncProviderFields() {
+  const prov = syncConfig.provider || 'jsonbin';
+  const meta = PROVIDER_META[prov] || PROVIDER_META.jsonbin;
+  const sel = document.getElementById('sync-provider-in');
+  if (sel) sel.value = prov;
+  const hint = document.getElementById('sync-provider-hint');
+  if (hint) hint.textContent = meta.hint;
+  const tLbl = document.getElementById('sync-token-lbl');
+  if (tLbl) tLbl.textContent = meta.tokenLbl;
+  const tIn = document.getElementById('sync-token-in');
+  if (tIn) tIn.placeholder = meta.tokenPh;
+  const vLbl = document.getElementById('sync-vault-lbl');
+  if (vLbl) vLbl.textContent = meta.vaultLbl;
+  const vIn = document.getElementById('sync-vault-in');
+  if (vIn) vIn.placeholder = meta.vaultPh;
+  const cBtn = document.getElementById('sync-create-btn');
+  if (cBtn) cBtn.textContent = meta.createBtn;
+}
+
+// --- Provider Adapters ---
+async function cloudCreateVault(payload) {
+  const p = syncConfig.provider || 'jsonbin';
+  if (p === 'jsonbin') {
+    const res = await fetch('https://api.jsonbin.io/v3/b', {
+      method: 'POST', cache: 'no-store',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': syncConfig.token,
+        'X-Bin-Private': 'true',
+        'X-Bin-Name': 'quiet-steps-sync'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      let msg = `JSONBin error (${res.status})`;
+      try { const e = await res.json(); if (e.message) msg = e.message; } catch(_) {}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    return data.metadata.id;
+  }
+  if (p === 'firebase') {
+    const base = syncConfig.vaultId.replace(/\/+$/, '');
+    if (!/^https:\/\/.+\.firebaseio\.com$|^https:\/\/.+\.firebasedatabase\.app$/.test(base)) {
+      throw new Error('Enter your full Firebase Realtime Database URL (https://...-rtdb.firebaseio.com).');
+    }
+    const url = `${base}/quiet_steps/${encodeURIComponent(syncConfig.token)}.json`;
+    const res = await fetch(url, {
+      method: 'PUT', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`Firebase error (${res.status}) — check your Database URL & Rules.`);
+    return base;
+  }
+  // GitHub Gist
+  const res = await fetch('https://api.github.com/gists', {
+    method: 'POST', cache: 'no-store',
+    headers: {
+      'Authorization': `Bearer ${syncConfig.token}`,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      description: 'Quiet Steps — Private Cross-Device Sync Vault',
+      public: false,
+      files: { [SYNC_FILENAME]: { content: JSON.stringify(payload) } }
+    })
+  });
+  if (!res.ok) {
+    let msg = `GitHub API error (${res.status})`;
+    if (res.status === 401) msg = 'Invalid or expired GitHub token (401).';
+    if (res.status === 403) msg = 'Token lacks Gist write permission (403). Try a Classic Token with "gist" scope.';
+    try { const e = await res.json(); if (e.message) msg += ` · ${e.message}`; } catch(_) {}
+    throw new Error(msg);
+  }
+  const data = await res.json();
+  return data.id;
+}
+
+async function cloudReadVault() {
+  const p = syncConfig.provider || 'jsonbin';
+  if (p === 'jsonbin') {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(syncConfig.vaultId)}/latest`, {
+      cache: 'no-store',
+      headers: { 'X-Master-Key': syncConfig.token }
+    });
+    if (!res.ok) {
+      let msg = `JSONBin read error (${res.status})`;
+      try { const e = await res.json(); if (e.message) msg = e.message; } catch(_) {}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    return data.record || null;
+  }
+  if (p === 'firebase') {
+    const base = syncConfig.vaultId.replace(/\/+$/, '');
+    const url = `${base}/quiet_steps/${encodeURIComponent(syncConfig.token)}.json`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Firebase read error (${res.status}) — check URL & Rules.`);
+    return await res.json();
+  }
+  // GitHub Gist
+  const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.vaultId)}`, {
+    cache: 'no-store',
+    headers: {
+      'Authorization': `Bearer ${syncConfig.token}`,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
+  });
+  if (!res.ok) {
+    if (res.status === 401) throw new Error('Invalid or expired GitHub token (401).');
+    if (res.status === 403) throw new Error('GitHub token lacks Gist permission or rate-limited (403).');
+    if (res.status === 404) throw new Error('Gist not found (404). Check your Gist ID.');
+    throw new Error(`GitHub API error (${res.status})`);
+  }
+  const gist = await res.json();
+  const file = gist.files && gist.files[SYNC_FILENAME];
+  if (!file) return null;
+  if (file.truncated && file.raw_url) {
+    const rawRes = await fetch(file.raw_url, { cache: 'no-store' });
+    if (!rawRes.ok) throw new Error('Failed to fetch full truncated Gist.');
+    return JSON.parse(await rawRes.text());
+  }
+  return file.content ? JSON.parse(file.content) : null;
+}
+
+async function cloudWriteVault(payload) {
+  const p = syncConfig.provider || 'jsonbin';
+  if (p === 'jsonbin') {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(syncConfig.vaultId)}`, {
+      method: 'PUT', cache: 'no-store',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': syncConfig.token
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      let msg = `JSONBin write error (${res.status})`;
+      try { const e = await res.json(); if (e.message) msg = e.message; } catch(_) {}
+      throw new Error(msg);
+    }
+    return;
+  }
+  if (p === 'firebase') {
+    const base = syncConfig.vaultId.replace(/\/+$/, '');
+    const url = `${base}/quiet_steps/${encodeURIComponent(syncConfig.token)}.json`;
+    const res = await fetch(url, {
+      method: 'PUT', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(`Firebase write error (${res.status}) — check URL & Rules.`);
+    return;
+  }
+  // GitHub Gist
+  const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.vaultId)}`, {
+    method: 'PATCH', cache: 'no-store',
+    headers: {
+      'Authorization': `Bearer ${syncConfig.token}`,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      files: { [SYNC_FILENAME]: { content: JSON.stringify(payload) } }
+    })
+  });
+  if (!res.ok) {
+    let msg = `GitHub write error (${res.status})`;
+    if (res.status === 401) msg = 'Invalid or expired GitHub token (401).';
+    if (res.status === 403) msg = 'Token lacks Gist write permission (403).';
+    throw new Error(msg);
+  }
+}
+
+function formatSyncAgo(iso) {
+  if (!iso) return 'just now';
+  const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+  if (diff < 1) return 'just now';
+  if (diff < 60) return `${diff}m ago`;
+  const hrs = Math.floor(diff / 60);
+  return hrs < 24 ? `${hrs}h ago` : `${Math.floor(hrs / 24)}d ago`;
+}
+
+function updateSyncUI() {
+  const pill = document.getElementById('sync-status-pill');
+  const badge = document.getElementById('sync-modal-badge');
+  const setupEl = document.getElementById('sync-setup-actions');
+  const connEl = document.getElementById('sync-connected-actions');
+  const errBox = document.getElementById('sync-error-box');
+
+  if (errBox) {
+    if (syncConfig.lastError) {
+      errBox.textContent = `⚠️ ${syncConfig.lastError}`;
+      errBox.style.display = 'block';
+    } else {
+      errBox.style.display = 'none';
+    }
+  }
+
+  if (!isSyncConnected()) {
+    if (pill) pill.textContent = '☁️ Sync Off';
+    if (badge) { badge.textContent = 'Disconnected'; badge.className = 'badge badge-muted'; }
+    if (setupEl) setupEl.style.display = 'flex';
+    if (connEl) connEl.style.display = 'none';
+    return;
+  }
+  if (setupEl) setupEl.style.display = 'none';
+  if (connEl) connEl.style.display = 'block';
+  const autoChk = document.getElementById('sync-auto-chk');
+  if (autoChk) autoChk.checked = !!syncConfig.autoSync;
+
+  const provTag = syncConfig.provider === 'firebase' ? 'Firebase' : syncConfig.provider === 'gist' ? 'Gist' : 'JSONBin';
+  if (syncInProgress) {
+    if (pill) pill.textContent = '↻ Syncing…';
+    if (badge) { badge.textContent = 'Syncing…'; badge.className = 'badge badge-sky'; }
+  } else if (!navigator.onLine) {
+    if (pill) pill.textContent = '☁️ Offline (saved locally)';
+    if (badge) { badge.textContent = 'Offline · Saved Locally'; badge.className = 'badge badge-amber'; }
+  } else if (syncConfig.lastError) {
+    if (pill) pill.textContent = '⚠️ Sync Issue';
+    if (badge) { badge.textContent = `${provTag} · Issue`; badge.className = 'badge badge-danger'; }
+  } else {
+    const ago = formatSyncAgo(syncConfig.lastSyncedAt);
+    if (pill) pill.textContent = `☁️ Synced (${ago})`;
+    if (badge) { badge.textContent = `${provTag} · Synced (${ago})`; badge.className = 'badge badge-sage'; }
+  }
+}
+
+function handleSyncPillClick() {
+  if (!isSyncConnected()) openSettingsModal();
+  else smartSync(false);
+}
+function toggleTokenVis() {
+  const inp = document.getElementById('sync-token-in');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function saveSyncInputs() {
+  syncConfig.provider = document.getElementById('sync-provider-in').value;
+  syncConfig.token = document.getElementById('sync-token-in').value.trim();
+  syncConfig.vaultId = document.getElementById('sync-vault-in').value.trim();
+  saveSyncConfig(); updateSyncUI();
+}
+function toggleAutoSync(v) { syncConfig.autoSync = !!v; saveSyncConfig(); updateSyncUI(); }
+
+function scheduleAutoPush() {
+  syncConfig.hasPendingSync = true;
+  saveSyncConfig();
+  clearTimeout(autoPushTimer);
+  autoPushTimer = setTimeout(() => {
+    if (navigator.onLine && isSyncConnected() && syncConfig.autoSync) pushToCloud(true);
+  }, 2500);
+}
+
+async function createSyncVaultAndPush() {
+  saveSyncInputs();
+  if (!syncConfig.token) return showToast('Please enter your key/passphrase first.');
+  if (syncConfig.provider === 'firebase' && !syncConfig.vaultId) return showToast('Please enter your Firebase Database URL.');
+  if (!navigator.onLine) return showToast('You appear to be offline.');
+  syncInProgress = true; syncConfig.lastError = null; updateSyncUI();
+  try {
+    const newId = await cloudCreateVault(getSyncedPayload());
+    syncConfig.vaultId = newId;
+    syncConfig.lastSyncedAt = new Date().toISOString();
+    syncConfig.hasPendingSync = false;
+    syncConfig.lastError = null;
+    saveSyncConfig();
+    document.getElementById('sync-vault-in').value = newId;
+    showToast('Private Sync Vault created & pushed! ☁️');
+  } catch (err) {
+    syncConfig.lastError = err.message; saveSyncConfig();
+    showToast(err.message);
+  } finally {
+    syncInProgress = false; updateSyncUI();
+  }
+}
+
+async function connectExistingVault() {
+  saveSyncInputs();
+  if (!syncConfig.token || !syncConfig.vaultId) return showToast('Enter both fields to connect.');
+  await smartSync(false);
+}
+
+async function pushToCloud(silent = false) {
+  if (!isSyncConnected()) return;
+  if (!navigator.onLine) {
+    syncConfig.hasPendingSync = true; saveSyncConfig(); updateSyncUI();
+    if (!silent) showToast('Offline — saved locally, will sync when online.');
+    return;
+  }
+  // Anti-wipe guard: refuse silent auto-push if local state looks empty
+  if (silent && dataRichness(state) === 0) {
+    syncConfig.lastError = 'Auto-push paused: local data appears empty. Use Pull or Restore.';
+    saveSyncConfig(); updateSyncUI();
+    return;
+  }
+  syncInProgress = true; syncConfig.lastError = null; updateSyncUI();
+  try {
+    await cloudWriteVault(getSyncedPayload());
+    syncConfig.lastSyncedAt = new Date().toISOString();
+    syncConfig.hasPendingSync = false;
+    syncConfig.lastError = null;
+    saveSyncConfig();
+    if (!silent) showToast('Pushed to Private Cloud Vault ☁️');
+  } catch (err) {
+    syncConfig.hasPendingSync = true;
+    syncConfig.lastError = err.message;
+    saveSyncConfig();
+    if (!silent) showToast(err.message);
+  } finally {
+    syncInProgress = false; updateSyncUI();
+  }
+}
+
+function requestPullConfirm() { document.getElementById('sync-pull-confirm').style.display = 'block'; }
+function cancelPullConfirm() { document.getElementById('sync-pull-confirm').style.display = 'none'; }
+async function confirmPullFromCloud() { cancelPullConfirm(); await pullFromCloud(false); }
+
+async function pullFromCloud(silent = false) {
+  if (!isSyncConnected()) return;
+  if (!navigator.onLine) { if (!silent) showToast('Offline — cannot pull right now.'); return; }
+  syncInProgress = true; syncConfig.lastError = null; updateSyncUI();
+  try {
+    const remote = await cloudReadVault();
+    if (!remote) throw new Error('No saved data found in this cloud vault yet.');
+    applySyncedPayload(remote);
+    syncConfig.lastSyncedAt = new Date().toISOString();
+    syncConfig.hasPendingSync = false;
+    syncConfig.lastError = null;
+    saveSyncConfig();
+    if (!silent) showToast('Pulled latest data from Cloud ☁️');
+  } catch (err) {
+    syncConfig.lastError = err.message; saveSyncConfig();
+    if (!silent) showToast(err.message);
+  } finally {
+    syncInProgress = false; updateSyncUI();
+  }
+}
+
+async function smartSync(silent = false) {
+  if (!isSyncConnected()) return;
+  if (!navigator.onLine) { updateSyncUI(); if (!silent) showToast('Offline — saved locally.'); return; }
+  syncInProgress = true; syncConfig.lastError = null; updateSyncUI();
+  try {
+    const remote = await cloudReadVault();
+    if (!remote) {
+      syncInProgress = false;
+      return await pushToCloud(silent);
+    }
+    const localRich = dataRichness(state);
+    const remoteRich = dataRichness(remote);
+    const remoteTime = new Date(remote.lastModified || 0).getTime();
+    const localTime = new Date(state.lastModified || 0).getTime();
+
+    // Anti-wipe guard: never overwrite non-empty cloud with empty local state
+    if (localRich === 0 && remoteRich > 0) {
+      applySyncedPayload(remote);
+      syncConfig.lastSyncedAt = new Date().toISOString();
+      syncConfig.hasPendingSync = false;
+      saveSyncConfig();
+      if (!silent) showToast('Protected & restored your data from Cloud ☁️');
+    } else if (remoteRich === 0 && localRich > 0) {
+      syncInProgress = false;
+      return await pushToCloud(silent);
+    } else if (remoteTime > localTime) {
+      applySyncedPayload(remote);
+      syncConfig.lastSyncedAt = new Date().toISOString();
+      syncConfig.hasPendingSync = false;
+      saveSyncConfig();
+      if (!silent) showToast('Updated from Cloud (newer remote data) ☁️');
+    } else if (localTime > remoteTime || syncConfig.hasPendingSync) {
+      syncInProgress = false;
+      return await pushToCloud(silent);
+    } else {
+      syncConfig.lastSyncedAt = new Date().toISOString();
+      syncConfig.hasPendingSync = false;
+      saveSyncConfig();
+      if (!silent) showToast('Already up to date 🌿');
+    }
+  } catch (err) {
+    syncConfig.lastError = err.message; saveSyncConfig();
+    if (!silent) showToast(err.message);
+  } finally {
+    syncInProgress = false; updateSyncUI();
+  }
+}
+
+function copyPairingString() {
+  if (!isSyncConnected()) return showToast('Connect a Sync Vault first.');
+  const str = btoa(JSON.stringify({ provider: syncConfig.provider, token: syncConfig.token, vaultId: syncConfig.vaultId }));
+  const ta = document.createElement('textarea');
+  ta.value = str; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('Pairing String copied! Paste it on your other device.'); }
+  catch (e) { showToast('Copy failed.'); }
+  document.body.removeChild(ta);
+}
+
+async function applyPairingString() {
+  const raw = document.getElementById('sync-pair-in').value.trim();
+  if (!raw) return showToast('Paste a Pairing String first.');
+  try {
+    const parsed = JSON.parse(atob(raw));
+    const vId = parsed.vaultId || parsed.gistId;
+    if (!parsed.token || !vId) throw new Error('Invalid');
+    syncConfig.provider = parsed.provider || (parsed.gistId ? 'gist' : 'jsonbin');
+    syncConfig.token = parsed.token;
+    syncConfig.vaultId = vId;
+    syncConfig.lastError = null;
+    saveSyncConfig();
+    renderSyncProviderFields();
+    document.getElementById('sync-token-in').value = syncConfig.token;
+    document.getElementById('sync-vault-in').value = syncConfig.vaultId;
+    document.getElementById('sync-pair-in').value = '';
+    updateSyncUI();
+    await smartSync(false);
+  } catch (e) { showToast('Invalid Pairing String.'); }
+}
+
+function disconnectSync() {
+  syncConfig = { provider: syncConfig.provider || 'jsonbin', token:'', vaultId:'', autoSync:true, lastSyncedAt:null, hasPendingSync:false, lastError:null };
+  saveSyncConfig();
+  document.getElementById('sync-token-in').value = '';
+  document.getElementById('sync-vault-in').value = '';
+  cancelPullConfirm(); updateSyncUI();
+  showToast('Cloud sync disconnected. Local data kept safe.');
+}
+
+/* =====================================================================
+   6. NAVIGATION, THEME & AUTO-BACKLOG ENGINE
+   ===================================================================== */
+let activeTab = 'today';
+let activeJeeSub = 'overview';
+let mockFilter = 'all';
+let sylSub = 'physics';
+let bookShelf = 'reading';
+let schFilter = 'upcoming';
+let schEmbedMode = false;
+let peekOpen = true;
+let blFilter = 'all';
+let todoFilter = 'all';
+let autoSyncedBannerCount = 0;
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme || 'light');
+  document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(); saveState();
+}
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.querySelectorAll('#desktop-nav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('#mobile-nav .mob-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderActiveTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function switchJeeSub(sub) {
+  activeJeeSub = sub;
+  document.querySelectorAll('#jee-subnav .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+  document.querySelectorAll('.jee-sub').forEach(el => el.style.display = 'none');
+  document.getElementById(`jee-${sub}`).style.display = 'block';
+  renderJeeSub();
+}
+function renderActiveTab() {
+  if (activeTab === 'today') renderTodayTab();
+  else if (activeTab === 'habits') renderHabitsTab();
+  else if (activeTab === 'voice') renderVoiceTab();
+  else if (activeTab === 'reading') renderReadingTab();
+  else if (activeTab === 'jee') renderJeeSub();
+}
+
+function isFixedEvent(ev) {
+  return !!(ev.subject === 'coaching' || ev.subject === 'wellness' || /allen classes|rest & reset/i.test(ev.title || ''));
+}
+
+function syncMissedScheduleToBacklog(manual = false) {
+  if (!manual && !state.autoBacklog) return 0;
+  const t = getLocalDateStr();
+  const now = new Date();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const dismissed = state.dismissedCalendarIds || [];
+  let added = 0;
+
+  state.schedule.forEach(ev => {
+    if (ev.done || isFixedEvent(ev) || dismissed.includes(ev.id)) return;
+    let isMissed = ev.date < t;
+    if (!isMissed && state.autoBacklogMode === 'block_end' && ev.date === t && ev.time) {
+      const m = ev.time.match(/(\d{2}):(\d{2})-(\d{2}):(\d{2})/);
+      if (m && nowMins > (+m[3] * 60 + +m[4])) isMissed = true;
+    }
+    if (!isMissed) return;
+
+    const already = state.jee.backlogs.some(b => b.sourceEventId === ev.id);
+    if (!already) {
+      const sub = ['physics','chemistry','maths'].includes(ev.subject) ? ev.subject : 'mixed';
+      state.jee.backlogs.unshift({
+        id: Date.now() + Math.floor(Math.random() * 10000),
+        sourceEventId: ev.id,
+        fromCalendar: true,
+        title: ev.title,
+        subject: sub,
+        details: `Missed from Schedule (${ev.date}${ev.time ? ', ' + ev.time : ''})`,
+        done: false,
+        addedDate: t,
+        doneDate: null
+      });
+      added++;
+    }
+  });
+
+  if (added > 0) {
+    autoSyncedBannerCount += added;
+    saveState();
+    if (manual) showToast(`Moved ${added} missed task${added===1?'':'s'} to JEE Backlog.`);
+  } else if (manual) {
+    showToast('No new missed schedule tasks to move.');
+  }
+  if (manual) renderActiveTab();
+  return added;
+}
+
+function pushScheduleToBacklog(id) {
+  const ev = state.schedule.find(e => e.id === id);
+  if (!ev || ev.done) return;
+  state.dismissedCalendarIds = (state.dismissedCalendarIds || []).filter(x => x !== id);
+  if (!state.jee.backlogs.some(b => b.sourceEventId === ev.id)) {
+    const sub = ['physics','chemistry','maths'].includes(ev.subject) ? ev.subject : 'mixed';
+    state.jee.backlogs.unshift({
+      id: Date.now() + Math.floor(Math.random() * 10000),
+      sourceEventId: ev.id,
+      fromCalendar: true,
+      title: ev.title,
+      subject: sub,
+      details: `Moved from Schedule (${ev.date}${ev.time ? ', ' + ev.time : ''})`,
+      done: false,
+      addedDate: getLocalDateStr(),
+      doneDate: null
+    });
+  }
+  saveState(); renderActiveTab(); showToast('Moved to JEE Backlog 🌿');
+}
+function dismissAutoBacklogBanner() {
+  autoSyncedBannerCount = 0;
+  document.getElementById('today-autobacklog-pill').style.display = 'none';
+}
+function updateAutoBacklogSettings(fromModal) {
+  const chk = document.getElementById(fromModal ? 'set-auto-bl-chk' : 'sch-auto-bl-chk');
+  const mode = document.getElementById(fromModal ? 'set-auto-bl-mode' : 'sch-auto-bl-mode');
+  if (chk) state.autoBacklog = chk.checked;
+  if (mode) state.autoBacklogMode = mode.value;
+  saveState();
+  if (state.autoBacklog) syncMissedScheduleToBacklog(false);
+  renderActiveTab();
+}
+
+function getHealth(date) {
+  if (!state.healthLogs[date]) state.healthLogs[date] = { sleep:'', bed:'', wake:'', water:0, meals:0, workedOut:false, workout:'' };
+  return state.healthLogs[date];
+}
+function getCleanDays() {
+  const start = new Date(state.cleanStreak.startDate + 'T00:00:00');
+  const now = new Date(getLocalDateStr() + 'T00:00:00');
+  return Math.max(0, Math.floor((now - start) / 86400000));
+}
+function getJEEStudyStreak() {
+  const dates = new Set(state.jee.hours.map(h => h.date));
+  const jh = state.habits.find(h => h.id === 'h4');
+  if (jh) jh.dates.forEach(d => dates.add(d));
+  let streak = 0, d = new Date();
+  if (!dates.has(getLocalDateStr(d))) d.setDate(d.getDate() - 1);
+  while (dates.has(getLocalDateStr(d))) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+
+/* =====================================================================
+   7. TAB 1: TODAY (WELLNESS HOME)
+   ===================================================================== */
+function renderTodayTab() {
+  const now = new Date(), hr = now.getHours(), t = getLocalDateStr(now);
+  document.getElementById('today-date-str').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' });
+  document.getElementById('today-greeting').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('today-quote').textContent = QUOTES[now.getDate() % QUOTES.length];
+
+  const abPill = document.getElementById('today-autobacklog-pill');
+  if (autoSyncedBannerCount > 0) {
+    document.getElementById('today-autobacklog-text').textContent = `${autoSyncedBannerCount} missed schedule task${autoSyncedBannerCount===1?'':'s'} moved to JEE Backlog.`;
+    abPill.style.display = 'flex';
+  } else abPill.style.display = 'none';
+
+  const hl = getHealth(t);
+  document.getElementById('snap-sleep-badge').textContent = hl.sleep ? `${hl.sleep} hrs` : '-- hrs';
+  document.getElementById('snap-sleep-in').value = hl.sleep || '';
+  document.getElementById('snap-water-val').textContent = hl.water || 0;
+
+  const mBtn = document.getElementById('snap-meals-btn');
+  mBtn.className = `btn btn-sm ${hl.meals >= 2 ? 'btn-primary' : 'btn-outline'}`;
+  mBtn.textContent = hl.meals >= 2 ? `✓ Healthy Meals (${hl.meals})` : '🥗 Healthy Meals';
+
+  const mvBtn = document.getElementById('snap-move-btn');
+  mvBtn.className = `btn btn-sm ${hl.workedOut ? 'btn-primary' : 'btn-outline'}`;
+  mvBtn.textContent = hl.workedOut ? '✓ Workout Done' : '🏃 Workout';
+
+  const cDays = getCleanDays();
+  const blurCls = state.cleanStreak.blurred ? 'blur-private' : '';
+  document.getElementById('snap-clean-title').textContent = `🛡️ ${state.cleanStreak.label}`;
+  const cDaysEl = document.getElementById('snap-clean-days');
+  cDaysEl.textContent = `${cDays} day${cDays===1?'':'s'}`;
+  cDaysEl.className = `badge badge-sage ${blurCls}`;
+  const checked = state.cleanStreak.checkedDates.includes(t);
+  const cBtn = document.getElementById('snap-clean-checkin');
+  cBtn.textContent = checked ? '✓ Checked in Today' : '✓ Check in Clean';
+  cBtn.className = `btn btn-sm ${checked ? 'btn-soft' : 'btn-primary'}`;
+
+  const rPages = state.readingLogs[t] || 0, rGoal = state.readGoal || 15;
+  document.getElementById('snap-read-text').textContent = `${rPages} / ${rGoal} pg`;
+  document.getElementById('snap-read-bar').style.width = `${Math.min(100, Math.round((rPages/rGoal)*100))}%`;
+
+  const jeeHabit = state.habits.find(h => h.id === 'h4');
+  const todayHrs = state.jee.hours.filter(h => h.date === t).reduce((a,b) => a + (+b.total || 0), 0);
+  const jeeDone = (jeeHabit && jeeHabit.dates.includes(t)) || todayHrs > 0;
+  const chk = document.getElementById('today-jee-chk');
+  chk.className = `chk round ${jeeDone ? 'on' : ''}`;
+  chk.textContent = jeeDone ? '✓' : '';
+  document.getElementById('today-jee-sub').textContent = `Today: ${todayHrs.toFixed(1)}h / ${state.dailyStudyGoal || 6}h goal · Even one focused block counts.`;
+  document.getElementById('today-jee-pill').textContent = `${getJEEStudyStreak()}d streak`;
+
+  document.getElementById('today-habits-quick').innerHTML = state.habits.map(h => {
+    const on = h.dates.includes(t);
+    return `<div class="row-item" style="cursor:pointer;" onclick="toggleHabit('${h.id}')">
+      <div class="flex gap-2" style="align-items:center;">
+        <span class="chk round ${on?'on':''}">${on?'✓':''}</span>
+        <span class="text-sm" style="${on?'text-decoration:line-through;opacity:0.65;':''}">${esc(h.name)}</span>
+      </div>
+      <span class="badge ${on?'badge-sage':'badge-muted'}">${on?'Done':'Pending'}</span>
+    </div>`;
+  }).join('');
+
+  const pIn = document.getElementById('peek-date-in');
+  if (!pIn.value) pIn.value = t;
+  renderTodaySchedulePeek();
+  document.getElementById('today-win-input').value = state.dailyWins[t] || '';
+}
+
+function quickLogSleep(val) { getHealth(getLocalDateStr()).sleep = val; saveState(); renderTodayTab(); showToast(`Logged ${val}h sleep.`); }
+function adjTodayHealth(field, delta) {
+  const hl = getHealth(getLocalDateStr());
+  hl[field] = Math.max(0, Math.min(15, (+hl[field] || 0) + delta));
+  saveState(); renderTodayTab();
+}
+function toggleTodayMeals() { const hl = getHealth(getLocalDateStr()); hl.meals = hl.meals >= 2 ? 0 : 3; saveState(); renderTodayTab(); }
+function toggleTodayMove() { const hl = getHealth(getLocalDateStr()); hl.workedOut = !hl.workedOut; saveState(); renderTodayTab(); }
+function toggleCleanBlur() { state.cleanStreak.blurred = !state.cleanStreak.blurred; saveState(); renderActiveTab(); }
+function toggleJEEHabitToday() { toggleHabit('h4'); }
+function toggleSchedulePeek() { peekOpen = !peekOpen; document.getElementById('peek-body').style.display = peekOpen ? 'block' : 'none'; }
+function saveTodayWin(val) { state.dailyWins[getLocalDateStr()] = val; saveState(); }
+
+function renderTodaySchedulePeek() {
+  const d = document.getElementById('peek-date-in').value || getLocalDateStr();
+  const evs = state.schedule.filter(e => e.date === d);
+  document.getElementById('peek-sub').textContent = `${evs.length} block${evs.length===1?'':'s'} on ${d}`;
+  const body = document.getElementById('peek-body');
+  body.style.display = peekOpen ? 'block' : 'none';
+  body.innerHTML = evs.length ? evs.map(e => {
+    const inBL = state.jee.backlogs.some(b => b.sourceEventId === e.id && !b.done);
+    return `<div class="row-item wrap">
+      <div class="flex gap-2" style="align-items:center; flex:1; cursor:pointer;" onclick="toggleScheduleEvent('${e.id}')">
+        <span class="chk ${e.done?'on':''}">${e.done?'✓':''}</span>
+        <div>
+          <div class="text-sm" style="${e.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(e.title)}</div>
+          <div class="text-xs text-muted">${esc(e.time)}</div>
+        </div>
+      </div>
+      <div class="flex gap-2" style="align-items:center;">
+        <span class="badge ${subBadgeClass(e.subject)}">${esc(e.subject)}</span>
+        ${!e.done && !isFixedEvent(e) ? (inBL ? `<span class="badge badge-amber">In Backlog</span>` : `<button class="btn btn-outline btn-sm" onclick="pushScheduleToBacklog('${e.id}')">→ Backlog</button>`) : ''}
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty">No scheduled blocks on ${d}.</div>`;
+}
+
+/* =====================================================================
+   8. TAB 2: HABITS & HEALTH
+   ===================================================================== */
+function renderHabitsTab() {
+  const t = getLocalDateStr();
+  const last7 = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); last7.push(getLocalDateStr(d)); }
+
+  document.getElementById('habits-list').innerHTML = state.habits.map(h => {
+    const on = h.dates.includes(t);
+    return `<div class="row-item wrap">
+      <div class="flex gap-2" style="align-items:center; cursor:pointer;" onclick="toggleHabit('${h.id}')">
+        <span class="chk round ${on?'on':''}">${on?'✓':''}</span>
+        <span class="text-sm font-bold">${esc(h.name)}</span>
+      </div>
+      <div class="flex gap-2" style="align-items:center;">
+        <div class="flex" style="gap:4px;">
+          ${last7.map(ds => `<span style="width:12px;height:12px;border-radius:99px;background:${h.dates.includes(ds)?'var(--primary)':'var(--card)'};border:1px solid var(--border);" title="${ds}"></span>`).join('')}
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="deleteHabit('${h.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const cDays = getCleanDays();
+  document.getElementById('hab-clean-title').textContent = `🛡️ ${state.cleanStreak.label}`;
+  const bigEl = document.getElementById('hab-clean-big');
+  bigEl.textContent = `${cDays} day${cDays===1?'':'s'}`;
+  bigEl.className = `tabular ${state.cleanStreak.blurred ? 'blur-private' : ''}`;
+  document.getElementById('hab-clean-best').textContent = `${Math.max(state.cleanStreak.bestDays, cDays)} days`;
+  document.getElementById('clean-why-in').value = state.cleanStreak.why || '';
+
+  const counts = {};
+  state.cleanStreak.resets.forEach(r => { if (r.trigger) counts[r.trigger] = (counts[r.trigger] || 0) + 1; });
+  document.getElementById('clean-triggers-summary').innerHTML = Object.entries(counts).map(([k,v]) =>
+    `<span class="badge badge-terra">${esc(k)}: ${v}</span>`
+  ).join('') || `<span class="text-xs text-muted">No triggers logged yet.</span>`;
+  document.getElementById('clean-resets-list').innerHTML = state.cleanStreak.resets.slice(0,5).map(r =>
+    `<div class="row-item" style="padding:8px 10px;"><span class="text-xs"><strong>${esc(r.trigger||'Reset')}</strong> ${r.note?'· '+esc(r.note):''}</span><span class="text-xs text-muted">${r.date}</span></div>`
+  ).join('');
+
+  const hDate = document.getElementById('hl-date');
+  if (!hDate.value) hDate.value = t;
+  renderHealthForm();
+}
+function addHabit(e) {
+  e.preventDefault();
+  const inp = document.getElementById('new-habit-in');
+  if (!inp.value.trim()) return;
+  state.habits.push({ id: 'h_' + Date.now(), name: inp.value.trim(), dates: [] });
+  inp.value = ''; saveState(); renderHabitsTab();
+}
+function toggleHabit(id) {
+  const h = state.habits.find(x => x.id === id); if (!h) return;
+  const t = getLocalDateStr();
+  h.dates = h.dates.includes(t) ? h.dates.filter(d => d !== t) : [...h.dates, t];
+  saveState(); renderActiveTab();
+}
+function deleteHabit(id) { state.habits = state.habits.filter(x => x.id !== id); saveState(); renderHabitsTab(); }
+function saveCleanWhy(v) { state.cleanStreak.why = v; saveState(); }
+function checkInCleanToday() {
+  const t = getLocalDateStr();
+  if (!state.cleanStreak.checkedDates.includes(t)) state.cleanStreak.checkedDates.push(t);
+  state.cleanStreak.bestDays = Math.max(state.cleanStreak.bestDays, getCleanDays());
+  saveState(); renderActiveTab(); showToast('Checked in clean for today 🌿');
+}
+function pickTrigger(tr) { document.getElementById('slip-trigger').value = tr; }
+function confirmSlipReset() {
+  state.cleanStreak.bestDays = Math.max(state.cleanStreak.bestDays, getCleanDays());
+  state.cleanStreak.resets.unshift({
+    date: getLocalDateStr(),
+    trigger: document.getElementById('slip-trigger').value.trim() || 'Unspecified',
+    note: document.getElementById('slip-note').value.trim()
+  });
+  state.cleanStreak.startDate = getLocalDateStr();
+  state.cleanStreak.checkedDates = [];
+  document.getElementById('slip-trigger').value = '';
+  document.getElementById('slip-note').value = '';
+  saveState(); closeModal('modal-slip'); renderActiveTab(); showToast('Fresh start logged. Be kind to yourself.');
+}
+function renderHealthForm() {
+  const hl = getHealth(document.getElementById('hl-date').value || getLocalDateStr());
+  document.getElementById('hl-sleep').value = hl.sleep || '';
+  document.getElementById('hl-bed').value = hl.bed || '';
+  document.getElementById('hl-wake').value = hl.wake || '';
+  document.getElementById('hl-meals').value = hl.meals || 0;
+  document.getElementById('hl-water').value = hl.water || 0;
+  document.getElementById('hl-workedout').checked = !!hl.workedOut;
+  document.getElementById('hl-workout').value = hl.workout || '';
+}
+function adjHealthFormWater(delta) {
+  const inp = document.getElementById('hl-water');
+  inp.value = Math.max(0, Math.min(15, (+inp.value || 0) + delta));
+  saveHealthForm();
+}
+function saveHealthForm() {
+  const hl = getHealth(document.getElementById('hl-date').value || getLocalDateStr());
+  hl.sleep = document.getElementById('hl-sleep').value;
+  hl.bed = document.getElementById('hl-bed').value;
+  hl.wake = document.getElementById('hl-wake').value;
+  hl.meals = +document.getElementById('hl-meals').value || 0;
+  hl.water = +document.getElementById('hl-water').value || 0;
+  hl.workedOut = document.getElementById('hl-workedout').checked;
+  hl.workout = document.getElementById('hl-workout').value.trim();
+  saveState();
+}
+
+/* =====================================================================
+   9. TAB 3: VOICE JOURNAL (STRICTLY LOCAL + MIME FALLBACK)
+   ===================================================================== */
+let mediaRec = null, recChunks = [], pendingBlob = null, recSec = 0, recInt = null, aCtx = null, animId = null, speechRec = null;
+
+function getSupportedAudioMime() {
+  if (!window.MediaRecorder) return '';
+  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+  for (const t of types) { if (MediaRecorder.isTypeSupported(t)) return t; }
+  return '';
+}
+
+async function startRecording() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return showToast('Microphone unavailable here. Open via http://localhost:8000.');
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    const mime = getSupportedAudioMime();
+    mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      pendingBlob = new Blob(recChunks, { type: mediaRec.mimeType || 'audio/webm' });
+      document.getElementById('voice-preview').src = URL.createObjectURL(pendingBlob);
+      document.getElementById('voice-save-panel').style.display = 'block';
+      stream.getTracks().forEach(t => t.stop());
+      cancelAnimationFrame(animId);
+      if (aCtx) { aCtx.close().catch(()=>{}); aCtx = null; }
+    };
+    mediaRec.start();
+    recSec = 0;
+    document.getElementById('btn-rec-start').style.display = 'none';
+    document.getElementById('btn-rec-stop').style.display = 'inline-flex';
+    document.getElementById('rec-status').textContent = 'Recording... speak at your own pace';
+    recInt = setInterval(() => {
+      recSec++;
+      document.getElementById('rec-timer').textContent = `${String(Math.floor(recSec/60)).padStart(2,'0')}:${String(recSec%60).padStart(2,'0')}`;
+    }, 1000);
+
+    aCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = aCtx.createMediaStreamSource(stream);
+    const an = aCtx.createAnalyser(); an.fftSize = 64; src.connect(an);
+    const data = new Uint8Array(an.frequencyBinCount);
+    const canvas = document.getElementById('voice-canvas');
+    const ctx = canvas.getContext('2d');
+    function draw() {
+      animId = requestAnimationFrame(draw);
+      canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
+      an.getByteFrequencyData(data);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bw = canvas.width / data.length;
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#4a7c6b';
+      data.forEach((v, i) => {
+        const bh = (v / 255) * canvas.height * 0.88;
+        ctx.fillRect(i * bw + 1, (canvas.height - bh) / 2, Math.max(2, bw - 3), Math.max(3, bh));
+      });
+    }
+    draw();
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      speechRec = new SR(); speechRec.continuous = true; speechRec.interimResults = true;
+      let fin = '';
+      speechRec.onresult = ev => {
+        let inter = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) fin += ev.results[i][0].transcript + ' ';
+          else inter += ev.results[i][0].transcript;
+        }
+        document.getElementById('vj-notes').value = fin + inter;
+      };
+      try { speechRec.start(); } catch(e){}
+    }
+  } catch (e) { showToast('Microphone permission denied.'); }
+}
+function stopRecording() {
+  clearInterval(recInt);
+  if (speechRec) { try { speechRec.stop(); } catch(e){} speechRec = null; }
+  if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+  document.getElementById('btn-rec-start').style.display = 'inline-flex';
+  document.getElementById('btn-rec-stop').style.display = 'none';
+  document.getElementById('rec-status').textContent = 'Preview ready below';
+}
+function discardVoice() {
+  pendingBlob = null;
+  document.getElementById('voice-save-panel').style.display = 'none';
+  document.getElementById('vj-title').value = '';
+  document.getElementById('vj-notes').value = '';
+  document.getElementById('rec-timer').textContent = '00:00';
+}
+async function saveVoiceEntry() {
+  if (!pendingBlob) return;
+  const id = 'v_' + Date.now();
+  try { await dbPutAudio(id, pendingBlob); } catch(e) { return showToast('Could not save audio to IndexedDB.'); }
+  voiceEntries.unshift({
+    id,
+    title: document.getElementById('vj-title').value.trim() || 'Voice Reflection',
+    mood: document.getElementById('vj-mood').value,
+    notes: document.getElementById('vj-notes').value.trim(),
+    dur: document.getElementById('rec-timer').textContent,
+    date: new Date().toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })
+  });
+  saveVoiceMeta(); discardVoice(); renderVoiceTab(); showToast('Voice entry saved locally!');
+}
+async function downloadVoice(id, title) {
+  const b = await dbGetAudio(id);
+  if (!b) return showToast('Audio file not found in IndexedDB.');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = `${(title || 'voice-note').replace(/[^a-z0-9-_]/gi,'_')}.webm`;
+  a.click();
+}
+async function deleteVoice(id) {
+  await dbDelAudio(id);
+  voiceEntries = voiceEntries.filter(v => v.id !== id);
+  saveVoiceMeta(); renderVoiceTab();
+}
+async function renderVoiceTab() {
+  document.getElementById('voice-file-banner').style.display = (location.protocol === 'file:' || !navigator.mediaDevices) ? 'block' : 'none';
+  const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const sb = document.getElementById('speech-status-badge');
+  sb.textContent = hasSR ? 'Speech-to-Text Ready' : 'Audio Only';
+  sb.className = `badge ${hasSR ? 'badge-sage' : 'badge-muted'}`;
+
+  const el = document.getElementById('voice-entries-list');
+  if (!voiceEntries.length) {
+    el.innerHTML = `<div class="card"><div class="empty">No voice entries yet. Record a short check-in whenever you feel like talking it out.</div></div>`;
+    return;
+  }
+  el.innerHTML = voiceEntries.map(v => `
+    <div class="card">
+      <div class="flex-between wrap gap-2 mb-2">
+        <div>
+          <strong>${esc(v.title)}</strong>
+          <span class="badge badge-sage" style="margin-left:6px;">${esc(v.mood)}</span>
+          <span class="text-xs text-muted" style="margin-left:6px;">${esc(v.date)} · ${esc(v.dur)}</span>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-soft btn-sm" onclick="downloadVoice('${v.id}','${esc(v.title)}')">⬇️ .webm</button>
+          <button class="btn btn-outline btn-sm" onclick="deleteVoice('${v.id}')">✕</button>
+        </div>
+      </div>
+      <audio id="va-${v.id}" controls style="width:100%; margin-bottom:8px;"></audio>
+      ${v.notes ? `<div class="text-xs text-muted">${esc(v.notes)}</div>` : ''}
+    </div>
+  `).join('');
+  for (const v of voiceEntries) {
+    const b = await dbGetAudio(v.id);
+    const au = document.getElementById(`va-${v.id}`);
+    if (b && au) au.src = URL.createObjectURL(b);
+  }
+}
+
+/* =====================================================================
+   10. TAB 4: READING TRACKER
+   ===================================================================== */
+function renderRingSVG(pct, size = 72) {
+  const r = (size - 8) / 2, circ = 2 * Math.PI * r;
+  const off = circ - (Math.min(100, Math.max(0, pct)) / 100) * circ;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--card-soft)" stroke-width="7"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--primary)" stroke-width="7"
+      stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 ${size/2} ${size/2})"/>
+    <text x="50%" y="55%" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">${Math.round(pct)}%</text>
+  </svg>`;
+}
+function logReadingPages(p) {
+  const t = getLocalDateStr();
+  state.readingLogs[t] = (state.readingLogs[t] || 0) + p;
+  const cur = state.books.find(b => b.status === 'reading');
+  if (cur) { cur.current = Math.min(cur.total, cur.current + p); if (cur.current >= cur.total) cur.status = 'finished'; }
+  saveState(); renderActiveTab(); showToast(`Logged +${p} pages 📖`);
+}
+function logCustomReading(e) {
+  e.preventDefault();
+  const v = +document.getElementById('rd-custom-in').value;
+  if (v > 0) { logReadingPages(v); document.getElementById('rd-custom-in').value = ''; }
+}
+function updateReadGoal(val) { state.readGoal = Math.max(1, +val || 15); saveState(); renderReadingTab(); }
+function setBookShelf(s) {
+  bookShelf = s;
+  ['reading','finished','want'].forEach(x => document.getElementById(`shelf-${x}`).classList.toggle('active', x === s));
+  renderReadingTab();
+}
+function addBook(e) {
+  e.preventDefault();
+  const status = document.getElementById('bk-status').value;
+  const total = +document.getElementById('bk-total').value;
+  const cur = status === 'finished' ? total : (+document.getElementById('bk-cur').value || 0);
+  state.books.unshift({
+    id: 'bk_' + Date.now(), title: document.getElementById('bk-title').value.trim(),
+    author: document.getElementById('bk-author').value.trim() || 'Unknown',
+    total, current: Math.min(total, cur), status
+  });
+  e.target.reset(); saveState(); renderReadingTab();
+}
+function bumpBook(id, delta) {
+  const b = state.books.find(x => x.id === id); if (!b) return;
+  b.current = Math.min(b.total, Math.max(0, b.current + delta));
+  if (delta > 0) state.readingLogs[getLocalDateStr()] = (state.readingLogs[getLocalDateStr()] || 0) + delta;
+  if (b.current >= b.total) b.status = 'finished';
+  saveState(); renderReadingTab();
+}
+function changeBookStatus(id, st) {
+  const b = state.books.find(x => x.id === id); if (!b) return;
+  b.status = st; if (st === 'finished') b.current = b.total;
+  saveState(); renderReadingTab();
+}
+function deleteBook(id) { state.books = state.books.filter(x => x.id !== id); saveState(); renderReadingTab(); }
+function addReadingThought(e) {
+  e.preventDefault();
+  const text = document.getElementById('rt-text').value.trim(); if (!text) return;
+  state.readingThoughts.unshift({
+    id: 'rt_' + Date.now(),
+    bookTitle: document.getElementById('rt-book').value || 'General Reflection',
+    text,
+    date: getLocalDateStr()
+  });
+  document.getElementById('rt-text').value = '';
+  saveState(); renderReadingTab(); showToast('Thought saved 💭');
+}
+function deleteReadingThought(id) {
+  state.readingThoughts = state.readingThoughts.filter(x => x.id !== id);
+  saveState(); renderReadingTab();
+}
+function renderReadingTab() {
+  const tPages = state.readingLogs[getLocalDateStr()] || 0, goal = state.readGoal || 15;
+  document.getElementById('rd-today-num').textContent = tPages;
+  document.getElementById('rd-goal-num').textContent = goal;
+  document.getElementById('rd-goal-in').value = goal;
+  document.getElementById('read-ring-wrap').innerHTML = renderRingSVG((tPages / goal) * 100);
+
+  const list = state.books.filter(b => b.status === bookShelf);
+  document.getElementById('books-grid').innerHTML = list.length ? list.map(b => {
+    const pct = Math.round((b.current / b.total) * 100);
+    return `<div class="card-soft">
+      <div class="flex-between mb-2"><strong>${esc(b.title)}</strong><button class="btn btn-outline btn-sm" onclick="deleteBook('${b.id}')">✕</button></div>
+      <div class="text-xs text-muted mb-2">${esc(b.author)} · ${b.current}/${b.total} pg (${pct}%)</div>
+      <div class="prog-track mb-3"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      <div class="flex gap-2 wrap">
+        <button class="btn btn-soft btn-sm" onclick="bumpBook('${b.id}', 10)">+10 pg</button>
+        <select class="select" style="width:auto; padding:4px 8px; font-size:12px;" onchange="changeBookStatus('${b.id}', this.value)">
+          <option value="reading" ${b.status==='reading'?'selected':''}>Reading</option>
+          <option value="finished" ${b.status==='finished'?'selected':''}>Finished</option>
+          <option value="want" ${b.status==='want'?'selected':''}>Want</option>
+        </select>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1;">No books on this shelf yet.</div>`;
+
+  const sel = document.getElementById('rt-book');
+  sel.innerHTML = `<option value="General Reflection">General Reflection</option>` +
+    state.books.map(b => `<option value="${esc(b.title)}">${esc(b.title)}</option>`).join('');
+
+  document.getElementById('reading-thoughts-list').innerHTML = state.readingThoughts.length ? state.readingThoughts.map(th => `
+    <div class="row-item wrap">
+      <div>
+        <div class="text-sm">"${esc(th.text)}"</div>
+        <div class="text-xs text-muted">${esc(th.bookTitle)} · ${th.date}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="deleteReadingThought('${th.id}')">✕</button>
+    </div>
+  `).join('') : `<div class="empty">No thoughts saved yet.</div>`;
+}
+
+/* =====================================================================
+   11. TAB 5: JEE PREP (6 SUB-TABS)
+   ===================================================================== */
+function subBadgeClass(sub) {
+  const s = (sub || '').toLowerCase();
+  if (s === 'physics') return 'badge-sky';
+  if (s === 'chemistry') return 'badge-sage';
+  if (s === 'maths') return 'badge-amber';
+  if (s === 'coaching') return 'badge-terra';
+  return 'badge-muted';
+}
+function renderJeeSub() {
+  if (activeJeeSub === 'overview') renderJeeOverview();
+  else if (activeJeeSub === 'schedule') renderJeeSchedule();
+  else if (activeJeeSub === 'mocks') renderJeeMocks();
+  else if (activeJeeSub === 'study') renderJeeStudy();
+  else if (activeJeeSub === 'syllabus') renderSyllabus();
+  else if (activeJeeSub === 'practice') renderJeePractice();
+}
+
+// --- SUB 1: OVERVIEW ---
+function renderJeeOverview() {
+  const mains = state.jee.tests.filter(t => t.exam === 'mains').sort((a,b) => a.date.localeCompare(b.date));
+  const adv = state.jee.tests.filter(t => t.exam === 'advanced').sort((a,b) => a.date.localeCompare(b.date));
+  const lm = mains[mains.length - 1], la = adv[adv.length - 1];
+  const totHrs = state.jee.hours.reduce((a,b) => a + (+b.total || 0), 0);
+  const d7 = new Date(); d7.setDate(d7.getDate() - 6);
+  const d7Str = getLocalDateStr(d7);
+  const hrs7d = state.jee.hours.filter(h => h.date >= d7Str).reduce((a,b) => a + (+b.total || 0), 0);
+  const allChaps = [...state.jee.syllabus.physics, ...state.jee.syllabus.chemistry, ...state.jee.syllabus.maths];
+  const sylPct = Math.round((allChaps.filter(c => c.theory).length / allChaps.length) * 100);
+  const mainsPct = lm ? Math.round((lm.total / lm.max) * 100) : 0;
+  const readiness = Math.min(100, Math.round(mainsPct * 0.55 + sylPct * 0.35 + Math.min(10, getJEEStudyStreak() * 2)));
+
+  document.getElementById('jee-ov-cards').innerHTML = `
+    <div class="card" style="margin:0;"><div class="text-xs text-muted">Latest Mains</div><div style="font-size:22px;font-weight:750;margin:4px 0;">${lm ? `${lm.total}/${lm.max}` : '--'}</div><div class="text-xs" style="color:var(--primary);">${lm ? ((lm.total/lm.max)*100).toFixed(1)+'% · '+lm.date : ''}</div></div>
+    <div class="card" style="margin:0;"><div class="text-xs text-muted">Latest Advanced</div><div style="font-size:22px;font-weight:750;margin:4px 0;">${la ? `${la.total}/${la.max}` : '--'}</div><div class="text-xs" style="color:var(--accent);">${la ? ((la.total/la.max)*100).toFixed(1)+'% · '+la.date : ''}</div></div>
+    <div class="card" style="margin:0;"><div class="text-xs text-muted">Readiness Score</div><div style="font-size:22px;font-weight:750;margin:4px 0;">${readiness}/100</div><div class="text-xs text-muted">Mocks + Syllabus + Streak</div></div>
+    <div class="card" style="margin:0;"><div class="text-xs text-muted">Study Hours</div><div style="font-size:22px;font-weight:750;margin:4px 0;">${totHrs.toFixed(1)}h</div><div class="text-xs text-muted">Last 7d: ${hrs7d.toFixed(1)}h</div></div>
+    <div class="card" style="margin:0;"><div class="text-xs text-muted">No-Backlog Streak</div><div style="font-size:22px;font-weight:750;margin:4px 0;">${state.jee.backlogStreak || 0}d</div><div class="text-xs text-muted">${state.jee.backlogs.filter(b=>!b.done).length} pending</div></div>
+    <div class="card" style="margin:0;"><div class="text-xs text-muted">Practice Solved</div><div style="font-size:22px;font-weight:750;margin:4px 0;">${state.jee.practiceLogs.reduce((a,b)=>a+(+b.questions||0),0)} Qs</div><div class="text-xs text-muted">${state.jee.practiceLogs.length} logs</div></div>
+  `;
+
+  document.getElementById('jee-ov-syl-bars').innerHTML = ['physics','chemistry','maths'].map(sub => {
+    const arr = state.jee.syllabus[sub];
+    const th = arr.filter(c => c.theory).length;
+    const pr = arr.filter(c => c.practice).length;
+    const pct = Math.round((th / arr.length) * 100);
+    return `<div class="mb-3">
+      <div class="flex-between text-xs mb-2"><strong style="text-transform:capitalize;">${sub}</strong><span>Theory: ${th}/${arr.length} (${pct}%) · Practice: ${pr}/${arr.length}</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('jee-ov-upcoming').innerHTML = state.jee.upcoming.length ? state.jee.upcoming.map(u => `
+    <div class="row-item">
+      <div>
+        <strong class="text-sm">${u.exam.toUpperCase()} · ${esc(u.session || u.type)}</strong>
+        <div class="text-xs text-muted">${esc(u.venue || 'Test Center')} · ${esc(u.type)}</div>
+      </div>
+      <span class="badge badge-terra">${u.date}</span>
+    </div>
+  `).join('') : `<div class="empty">No upcoming tests listed.</div>`;
+}
+
+// --- SUB 2: SCHEDULE ---
+function setSchFilter(f) {
+  schFilter = f;
+  document.getElementById('sch-f-upcoming').classList.toggle('active', f === 'upcoming');
+  document.getElementById('sch-f-all').classList.toggle('active', f === 'all');
+  renderJeeSchedule();
+}
+function toggleCalendarMode() {
+  schEmbedMode = !schEmbedMode;
+  document.getElementById('sch-mode-btn').textContent = schEmbedMode ? 'Calm Local Agenda' : 'Live Google Embed';
+  document.getElementById('sch-local-panel').style.display = schEmbedMode ? 'none' : 'block';
+  document.getElementById('sch-embed-panel').style.display = schEmbedMode ? 'block' : 'none';
+  if (schEmbedMode) renderGCalIframe();
+}
+function renderGCalIframe() {
+  const wrap = document.getElementById('sch-iframe-wrap');
+  wrap.innerHTML = state.gcalEmbedUrl
+    ? `<iframe src="${esc(state.gcalEmbedUrl)}" style="border:0; width:100%; height:520px; border-radius:12px;" frameborder="0" scrolling="no"></iframe>`
+    : `<div class="empty">Paste your Google Calendar Embed URL below to view it live here.</div>`;
+}
+function saveGCalEmbed() {
+  state.gcalEmbedUrl = document.getElementById('gcal-embed-in').value.trim();
+  saveState(); showToast('Embed URL saved!'); if (schEmbedMode) renderGCalIframe();
+}
+function toggleScheduleEvent(id) {
+  const ev = state.schedule.find(e => e.id === id);
+  if (ev) {
+    ev.done = !ev.done;
+    const linked = state.jee.backlogs.find(b => b.sourceEventId === ev.id);
+    if (linked) { linked.done = ev.done; linked.doneDate = ev.done ? getLocalDateStr() : null; }
+  }
+  saveState(); renderActiveTab();
+}
+function addScheduleEvent(e) {
+  e.preventDefault();
+  state.schedule.push({
+    id: 'ev_' + Date.now(),
+    date: document.getElementById('ev-date').value,
+    time: document.getElementById('ev-time').value.trim() || 'All Day',
+    title: document.getElementById('ev-title').value.trim(),
+    subject: document.getElementById('ev-sub').value,
+    done: false
+  });
+  e.target.reset(); saveState(); renderJeeSchedule(); showToast('Event added.');
+}
+function importICSFile(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const text = ev.target.result.replace(/\r?\n[ \t]/g, '');
+    const blocks = text.split('BEGIN:VEVENT').slice(1);
+    let added = 0;
+    blocks.forEach(b => {
+      const endIdx = b.indexOf('END:VEVENT');
+      const chunk = endIdx > -1 ? b.slice(0, endIdx) : b;
+      const getField = k => { const m = chunk.match(new RegExp(`^${k}(?:;[^:]*)?:(.*)$`, 'm')); return m ? m[1].trim() : ''; };
+      const summary = getField('SUMMARY').replace(/\\,/g, ',').replace(/\\n/g, ' ');
+      const dtStart = getField('DTSTART'), dtEnd = getField('DTEND');
+      const dm = dtStart.match(/^(\d{4})(\d{2})(\d{2})/);
+      if (!summary || !dm) return;
+      const date = `${dm[1]}-${dm[2]}-${dm[3]}`;
+      let time = 'All Day';
+      const t1 = dtStart.match(/T(\d{2})(\d{2})/), t2 = dtEnd.match(/T(\d{2})(\d{2})/);
+      if (t1 && t2) time = `${t1[1]}:${t1[2]}-${t2[1]}:${t2[2]}`;
+      const low = summary.toLowerCase();
+      const subject = /phys|shm|ktg|thermo|heat|optics/.test(low) ? 'physics'
+        : /chem|goc|isomer|organic/.test(low) ? 'chemistry'
+        : /math|parabola|ellipse|hyperbola|conic/.test(low) ? 'maths'
+        : /allen|class/.test(low) ? 'coaching' : 'mixed';
+      if (!state.schedule.some(x => x.date === date && x.title === summary)) {
+        state.schedule.push({ id: 'ics_' + Date.now() + '_' + added, date, time, title: summary, subject, done: false });
+        added++;
+      }
+    });
+    saveState(); renderJeeSchedule(); showToast(`Imported ${added} new events from .ics!`);
+  };
+  r.readAsText(f);
+}
+function renderJeeSchedule() {
+  document.getElementById('gcal-embed-in').value = state.gcalEmbedUrl || '';
+  document.getElementById('sch-auto-bl-chk').checked = !!state.autoBacklog;
+  document.getElementById('sch-auto-bl-mode').value = state.autoBacklogMode || 'midnight';
+  const t = getLocalDateStr();
+  const list = state.schedule
+    .filter(e => schFilter === 'all' || e.date >= t)
+    .sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+  const byDate = {};
+  list.forEach(e => { if (!byDate[e.date]) byDate[e.date] = []; byDate[e.date].push(e); });
+
+  document.getElementById('sch-events-list').innerHTML = Object.keys(byDate).length ? Object.entries(byDate).map(([d, arr]) => `
+    <div class="text-xs font-bold text-muted mt-3 mb-2" style="text-transform:uppercase; letter-spacing:0.05em;">${d}${d===t?' · Today':''}</div>
+    ${arr.map(e => {
+      const inBL = state.jee.backlogs.some(b => b.sourceEventId === e.id && !b.done);
+      return `<div class="row-item wrap">
+        <div class="flex gap-2" style="align-items:flex-start; flex:1; cursor:pointer;" onclick="toggleScheduleEvent('${e.id}')">
+          <span class="chk ${e.done?'on':''}" style="margin-top:2px;">${e.done?'✓':''}</span>
+          <div>
+            <div class="text-sm" style="${e.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(e.title)}</div>
+            <div class="text-xs text-muted">${esc(e.time)}</div>
+          </div>
+        </div>
+        <div class="flex gap-2 wrap" style="align-items:center;">
+          <span class="badge ${subBadgeClass(e.subject)}">${esc(e.subject)}</span>
+          ${!e.done && !isFixedEvent(e) ? (inBL ? `<span class="badge badge-amber">In Backlog</span>` : `<button class="btn btn-outline btn-sm" onclick="pushScheduleToBacklog('${e.id}')">→ Backlog</button>`) : ''}
+        </div>
+      </div>`;
+    }).join('')}
+  `).join('') : `<div class="empty">No events in this range. Toggle "Show Past &amp; All" to view earlier days.</div>`;
+}
+
+// --- SUB 3: MOCK TESTS ---
+function autoMockMax() { document.getElementById('mk-max').value = document.getElementById('mk-exam').value === 'advanced' ? 189 : 300; }
+function setMockFilter(f) {
+  mockFilter = f;
+  ['all','mains','advanced'].forEach(x => document.getElementById(`mkf-${x}`).classList.toggle('active', x === f));
+  renderJeeMocks();
+}
+function addMockTest(e) {
+  e.preventDefault();
+  const p = +document.getElementById('mk-p').value || 0, c = +document.getElementById('mk-c').value || 0, m = +document.getElementById('mk-m').value || 0;
+  state.jee.tests.unshift({
+    id: Date.now(), exam: document.getElementById('mk-exam').value, paper: document.getElementById('mk-paper').value.trim() || null,
+    type: document.getElementById('mk-type').value, date: document.getElementById('mk-date').value,
+    total: p + c + m, max: Math.max(1, +document.getElementById('mk-max').value || 300),
+    physics: p, chemistry: c, maths: m, notes: document.getElementById('mk-notes').value.trim()
+  });
+  e.target.reset(); document.getElementById('mk-date').value = getLocalDateStr(); autoMockMax();
+  saveState(); renderJeeMocks(); showToast('Mock test saved!');
+}
+function deleteMock(id) { state.jee.tests = state.jee.tests.filter(t => t.id !== id); saveState(); renderJeeMocks(); }
+function renderScoreChartSVG(id, pts) {
+  const el = document.getElementById(id);
+  if (!pts.length) { el.innerHTML = `<div class="empty">No tests to plot yet.</div>`; return; }
+  const w = 560, h = 190, pL = 36, pR = 18, pT = 16, pB = 28, iw = w - pL - pR, ih = h - pT - pB;
+  const coords = pts.map((p, i) => ({
+    ...p,
+    x: pts.length === 1 ? pL + iw / 2 : pL + (i / (pts.length - 1)) * iw,
+    y: pT + ih - (Math.min(100, Math.max(0, p.val)) / 100) * ih
+  }));
+  const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
+  const area = `${coords[0].x},${pT+ih} ${poly} ${coords[coords.length-1].x},${pT+ih}`;
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+    ${[0,25,50,75,100].map(v => {
+      const y = pT + ih - (v/100)*ih;
+      return `<line x1="${pL}" y1="${y}" x2="${w-pR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3"/>
+              <text x="${pL-6}" y="${y+3}" text-anchor="end" fill="var(--dim)" font-size="10">${v}%</text>`;
+    }).join('')}
+    ${coords.length > 1 ? `<polygon points="${area}" fill="var(--primary-soft)"/>` : ''}
+    ${coords.length > 1 ? `<polyline points="${poly}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+    ${coords.map(c => `
+      <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"><title>${esc(c.label)} (${c.val.toFixed(1)}%)</title></circle>
+      <text x="${c.x}" y="${h-8}" text-anchor="middle" fill="var(--dim)" font-size="9.5">${esc(c.short)}</text>
+    `).join('')}
+  </svg>`;
+}
+function renderJeeMocks() {
+  if (!document.getElementById('mk-date').value) document.getElementById('mk-date').value = getLocalDateStr();
+  const filtered = state.jee.tests.filter(t => mockFilter === 'all' || t.exam === mockFilter);
+  const asc = [...filtered].sort((a,b) => a.date.localeCompare(b.date));
+  renderScoreChartSVG('mocks-chart', asc.map(t => ({
+    label: `${t.exam.toUpperCase()} (${t.date}) — ${t.total}/${t.max}`, short: t.date.slice(5), val: (t.total / t.max) * 100
+  })));
+
+  const desc = [...filtered].sort((a,b) => b.date.localeCompare(a.date));
+  document.getElementById('mocks-list').innerHTML = desc.length ? desc.map(t => `
+    <div class="row-item" style="flex-direction:column; align-items:stretch; gap:6px;">
+      <div class="flex-between wrap gap-2">
+        <div>
+          <span class="badge ${t.exam==='mains'?'badge-sage':'badge-terra'}">${t.exam.toUpperCase()}</span>
+          <span class="badge badge-muted">${esc(t.type)}${t.paper?' · '+esc(t.paper):''}</span>
+          <strong class="text-sm" style="margin-left:6px;">${t.date}</strong>
+        </div>
+        <div class="flex gap-2" style="align-items:center;">
+          <strong style="color:var(--primary);">${t.total}/${t.max} (${((t.total/t.max)*100).toFixed(1)}%)</strong>
+          <button class="btn btn-outline btn-sm" onclick="deleteMock(${t.id})">✕</button>
+        </div>
+      </div>
+      <div class="text-xs text-muted">Physics: <strong>${t.physics}</strong> · Chemistry: <strong>${t.chemistry}</strong> · Maths: <strong>${t.maths}</strong></div>
+      ${t.notes ? `<div class="text-xs text-muted">📝 ${esc(t.notes)}</div>` : ''}
+    </div>
+  `).join('') : `<div class="empty">No mock tests logged.</div>`;
+
+  const selA = document.getElementById('cmp-a'), selB = document.getElementById('cmp-b');
+  if (state.jee.tests.length >= 2) {
+    const opts = state.jee.tests.map(t => `<option value="${t.id}">${t.date} · ${t.exam.toUpperCase()} (${t.total}/${t.max})</option>`).join('');
+    const pA = selA.value, pB = selB.value;
+    selA.innerHTML = opts; selB.innerHTML = opts;
+    selA.value = pA || state.jee.tests[1].id; selB.value = pB || state.jee.tests[0].id;
+    renderMockCompare();
+  }
+}
+function renderMockCompare() {
+  const a = state.jee.tests.find(t => String(t.id) === document.getElementById('cmp-a').value);
+  const b = state.jee.tests.find(t => String(t.id) === document.getElementById('cmp-b').value);
+  if (!a || !b) return;
+  const row = (lbl, v1, v2, u='') => {
+    const d = +(v2 - v1).toFixed(1);
+    return `<div class="row-item"><strong>${lbl}</strong><span>${v1}${u} → ${v2}${u}</span><span class="badge ${d>=0?'badge-sage':'badge-danger'}">${d>=0?'+':''}${d}${u}</span></div>`;
+  };
+  document.getElementById('cmp-result').innerHTML =
+    row('Score %', +((a.total/a.max)*100).toFixed(1), +((b.total/b.max)*100).toFixed(1), '%') +
+    row('Physics', a.physics, b.physics) + row('Chemistry', a.chemistry, b.chemistry) + row('Maths', a.maths, b.maths);
+}
+
+// --- SUB 4: STUDY & TIMER ---
+let tmMode = '25', tmSec = 1500, tmRun = false, tmInt = null, tmElap = 0;
+function setTimerMode(m) {
+  clearInterval(tmInt); tmRun = false; tmMode = m; tmElap = 0;
+  tmSec = m === '25' ? 1500 : m === '50' ? 3000 : 0;
+  ['25','50','sw'].forEach(x => document.getElementById(`tm-${x}`).classList.toggle('active', x === m));
+  updateTimerUI();
+}
+function updateTimerUI() {
+  document.getElementById('tm-disp').textContent = `${String(Math.floor(tmSec/60)).padStart(2,'0')}:${String(tmSec%60).padStart(2,'0')}`;
+  document.getElementById('tm-start').textContent = tmRun ? 'Pause' : 'Start';
+}
+function toggleTimer() {
+  if (tmRun) { clearInterval(tmInt); tmRun = false; }
+  else {
+    tmRun = true;
+    tmInt = setInterval(() => {
+      if (tmMode === 'sw') { tmSec++; tmElap++; }
+      else if (tmSec > 0) { tmSec--; tmElap++; }
+      else finishAndLogTimer();
+      updateTimerUI();
+    }, 1000);
+  }
+  updateTimerUI();
+}
+function resetTimer() { setTimerMode(tmMode); }
+function finishAndLogTimer() {
+  const hrs = +(tmElap / 3600).toFixed(2);
+  if (hrs < 0.02) return showToast('Run timer for at least 1 minute to log.');
+  const sub = document.getElementById('tm-sub').value, act = document.getElementById('tm-act').value;
+  const entry = { id: Date.now(), date: getLocalDateStr(), subject: sub, lecture: 0, practice: 0, revision: 0, total: hrs, source: 'timer' };
+  entry[act] = hrs;
+  state.jee.hours.unshift(entry);
+  const jh = state.habits.find(h => h.id === 'h4');
+  if (jh && !jh.dates.includes(getLocalDateStr())) jh.dates.push(getLocalDateStr());
+  saveState(); resetTimer(); renderJeeStudy(); showToast(`Logged ${hrs}h! 🌿`);
+}
+function addStudyHours(e) {
+  e.preventDefault();
+  const lec = +document.getElementById('hr-lec').value || 0, prac = +document.getElementById('hr-prac').value || 0, rev = +document.getElementById('hr-rev').value || 0;
+  const total = +(lec + prac + rev).toFixed(2);
+  if (total <= 0) return showToast('Enter at least 0.1 hours.');
+  const d = document.getElementById('hr-date').value || getLocalDateStr();
+  state.jee.hours.unshift({ id: Date.now(), date: d, subject: document.getElementById('hr-sub').value, lecture: lec, practice: prac, revision: rev, total, source: 'manual' });
+  if (d === getLocalDateStr()) { const jh = state.habits.find(h => h.id === 'h4'); if (jh && !jh.dates.includes(d)) jh.dates.push(d); }
+  e.target.reset(); document.getElementById('hr-date').value = getLocalDateStr();
+  saveState(); renderJeeStudy(); showToast('Study hours logged!');
+}
+function renderJeeStudy() {
+  if (!document.getElementById('hr-date').value) document.getElementById('hr-date').value = getLocalDateStr();
+  updateTimerUI();
+
+  const mapH = {};
+  state.jee.hours.forEach(h => mapH[h.date] = (mapH[h.date] || 0) + (+h.total || 0));
+  const start = new Date(); start.setDate(start.getDate() - 83);
+  let cols = '';
+  for (let w = 0; w < 12; w++) {
+    let cells = '';
+    for (let day = 0; day < 7; day++) {
+      const ds = getLocalDateStr(start), v = mapH[ds] || 0;
+      const cls = v >= 4 ? 'hm-4' : v >= 2 ? 'hm-3' : v >= 1 ? 'hm-2' : v > 0 ? 'hm-1' : '';
+      cells += `<div class="hm-cell ${cls}" title="${ds}: ${v.toFixed(1)}h"></div>`;
+      start.setDate(start.getDate() + 1);
+    }
+    cols += `<div class="hm-col">${cells}</div>`;
+  }
+  document.getElementById('study-heatmap').innerHTML = `<div class="hm-grid">${cols}</div>`;
+
+  // 7-day SVG Bar Chart
+  const days7 = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = getLocalDateStr(d);
+    days7.push({ lbl: ds.slice(5), val: mapH[ds] || 0 });
+  }
+  const maxV = Math.max(4, ...days7.map(x => x.val));
+  document.getElementById('study-7d-chart').innerHTML = `<svg viewBox="0 0 320 130" style="width:100%;height:auto;display:block;">
+    ${days7.map((d, i) => {
+      const bh = (d.val / maxV) * 85, x = 16 + i * 44, y = 100 - bh;
+      return `<rect x="${x}" y="${y}" width="26" height="${Math.max(2, bh)}" rx="5" fill="var(--primary)"/>
+              <text x="${x+13}" y="${y-4}" text-anchor="middle" fill="var(--muted)" font-size="9">${d.val ? d.val.toFixed(1) : ''}</text>
+              <text x="${x+13}" y="118" text-anchor="middle" fill="var(--dim)" font-size="9">${d.lbl}</text>`;
+    }).join('')}
+  </svg>`;
+
+  const sorted = [...state.jee.hours].sort((a,b) => b.date.localeCompare(a.date));
+  document.getElementById('study-hours-list').innerHTML = sorted.map(h => `
+    <div class="row-item">
+      <div><strong class="text-sm" style="text-transform:capitalize;">${esc(h.subject)}</strong><span class="text-xs text-muted" style="margin-left:6px;">${h.date}</span>${h.label?`<div class="text-xs text-muted">${esc(h.label)}</div>`:''}</div>
+      <span class="badge badge-sage">${(+h.total).toFixed(2)}h</span>
+    </div>
+  `).join('');
+}
+
+// --- SUB 5: SYLLABUS ---
+function setSylSub(s) {
+  sylSub = s;
+  ['physics','chemistry','maths'].forEach(x => document.getElementById(`syl-${x[0]}`).classList.toggle('active', x === s));
+  renderSyllabus();
+}
+function toggleSyl(sub, id, field) {
+  const c = state.jee.syllabus[sub].find(x => x.id === id);
+  if (c) c[field] = !c[field];
+  saveState(); renderSyllabus();
+}
+function quickPracFromSyl(sub, id, name) {
+  state.jee.practiceLogs.unshift({ id: Date.now(), subject: sub, chapterId: id, chapterName: name, questions: 15, date: getLocalDateStr() });
+  saveState(); showToast(`Logged +15 Qs for ${name}!`);
+}
+function quickBacklogFromSyl(sub, name) {
+  state.jee.backlogs.unshift({ id: Date.now(), title: name, subject: sub, details: 'From syllabus', done: false, addedDate: getLocalDateStr(), doneDate: null });
+  saveState(); showToast(`Added "${name}" to Backlogs.`);
+}
+function renderSyllabus() {
+  const cls = document.getElementById('syl-cls').value;
+  const q = document.getElementById('syl-search').value.toLowerCase();
+  const list = state.jee.syllabus[sylSub].filter(c => (cls === 'all' || c.class === cls) && (!q || c.name.toLowerCase().includes(q)));
+  const byUnit = {};
+  list.forEach(c => { const u = c.unit || 'General'; if (!byUnit[u]) byUnit[u] = []; byUnit[u].push(c); });
+  document.getElementById('syllabus-list').innerHTML = Object.entries(byUnit).map(([u, arr]) => `
+    <div class="text-xs font-bold text-muted mt-3 mb-2" style="text-transform:uppercase; letter-spacing:0.05em;">${esc(u)}</div>
+    ${arr.map(c => `
+      <div class="row-item wrap">
+        <div><strong class="text-sm">${esc(c.name)}</strong><span class="badge badge-muted" style="margin-left:6px;">Class ${c.class}</span>${c.adv?`<span class="badge badge-terra">Adv</span>`:''}</div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-sm ${c.theory?'btn-primary':'btn-outline'}" onclick="toggleSyl('${sylSub}',${c.id},'theory')">${c.theory?'✓ ':''}Theory</button>
+          <button class="btn btn-sm ${c.practice?'btn-primary':'btn-outline'}" onclick="toggleSyl('${sylSub}',${c.id},'practice')">${c.practice?'✓ ':''}Practice</button>
+          <button class="btn btn-soft btn-sm" onclick="quickPracFromSyl('${sylSub}',${c.id},'${esc(c.name)}')">+ Practice</button>
+          <button class="btn btn-outline btn-sm" onclick="quickBacklogFromSyl('${sylSub}','${esc(c.name)}')">+ Backlog</button>
+        </div>
+      </div>
+    `).join('')}
+  `).join('');
+}
+
+// --- SUB 6: PRACTICE, TO-DO, BACKLOG & LOCAL COACH ---
+function populatePracChapters() {
+  const sub = document.getElementById('pr-sub').value;
+  document.getElementById('pr-chap').innerHTML = state.jee.syllabus[sub].map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+}
+function addPracticeLog(e) {
+  e.preventDefault();
+  const sub = document.getElementById('pr-sub').value, cid = +document.getElementById('pr-chap').value;
+  const ch = state.jee.syllabus[sub].find(c => c.id === cid);
+  state.jee.practiceLogs.unshift({
+    id: Date.now(), subject: sub, chapterId: cid, chapterName: ch ? ch.name : 'Chapter',
+    questions: +document.getElementById('pr-qs').value || 10, date: document.getElementById('pr-date').value || getLocalDateStr()
+  });
+  saveState(); renderJeePractice(); showToast('Practice logged!');
+}
+function setBacklogFilter(f) {
+  blFilter = f;
+  ['all','calendar','manual','done'].forEach(x => document.getElementById(`blf-${x}`).classList.toggle('active', x === f));
+  renderJeePractice();
+}
+function addBacklog(e) {
+  e.preventDefault();
+  state.jee.backlogs.unshift({
+    id: Date.now(), title: document.getElementById('bl-title').value.trim(),
+    subject: document.getElementById('bl-sub').value, done: false, addedDate: getLocalDateStr(), doneDate: null
+  });
+  document.getElementById('bl-title').value = '';
+  saveState(); renderJeePractice();
+}
+function toggleBacklog(id) {
+  const b = state.jee.backlogs.find(x => x.id === id);
+  if (b) {
+    b.done = !b.done; b.doneDate = b.done ? getLocalDateStr() : null;
+    if (b.done) state.jee.backlogStreak = (state.jee.backlogStreak || 0) + 1;
+    if (b.sourceEventId) { const ev = state.schedule.find(e => e.id === b.sourceEventId); if (ev) ev.done = b.done; }
+  }
+  saveState(); renderJeePractice();
+}
+function deleteBacklog(id) {
+  const b = state.jee.backlogs.find(x => x.id === id);
+  if (b && b.sourceEventId) {
+    if (!state.dismissedCalendarIds) state.dismissedCalendarIds = [];
+    if (!state.dismissedCalendarIds.includes(b.sourceEventId)) state.dismissedCalendarIds.push(b.sourceEventId);
+  }
+  state.jee.backlogs = state.jee.backlogs.filter(x => x.id !== id);
+  saveState(); renderJeePractice();
+}
+function setTodoFilter(f) {
+  todoFilter = f;
+  ['all','open','done'].forEach(x => document.getElementById(`tdf-${x}`).classList.toggle('active', x === f));
+  renderJeePractice();
+}
+function addJeeTodo(e) {
+  e.preventDefault();
+  state.jee.todos.unshift({ id: Date.now(), title: document.getElementById('jtd-title').value.trim(), subject: document.getElementById('jtd-sub').value, done: false, addedDate: getLocalDateStr() });
+  document.getElementById('jtd-title').value = '';
+  saveState(); renderJeePractice();
+}
+function toggleJeeTodo(id) { const t = state.jee.todos.find(x => x.id === id); if (t) t.done = !t.done; saveState(); renderJeePractice(); }
+function deleteJeeTodo(id) { state.jee.todos = state.jee.todos.filter(x => x.id !== id); saveState(); renderJeePractice(); }
+
+function computeCoachInsights() {
+  const mains = state.jee.tests.filter(t => t.exam === 'mains').sort((a,b)=>a.date.localeCompare(b.date));
+  const avgP = mains.length ? Math.round(mains.reduce((a,b)=>a+b.physics,0)/mains.length) : 0;
+  const avgC = mains.length ? Math.round(mains.reduce((a,b)=>a+b.chemistry,0)/mains.length) : 0;
+  const avgM = mains.length ? Math.round(mains.reduce((a,b)=>a+b.maths,0)/mains.length) : 0;
+  const weak = [{k:'Physics',v:avgP},{k:'Chemistry',v:avgC},{k:'Maths',v:avgM}].sort((a,b)=>a.v-b.v)[0];
+  const allC = [...state.jee.syllabus.physics, ...state.jee.syllabus.chemistry, ...state.jee.syllabus.maths];
+  const thOnly = allC.filter(c => c.theory && !c.practice).length;
+  const pendBL = state.jee.backlogs.filter(b => !b.done).length;
+  return [
+    { t: 'Score & Subject Balance', b: `Mains averages — Physics ${avgP}, Chemistry ${avgC}, Maths ${avgM}. Focus area: ${weak.k}.` },
+    { t: 'Theory → Practice Gap', b: `${thOnly} chapters have Theory done but Practice pending. Convert 1–2 chapters/week into solved PYQs.` },
+    { t: 'Backlog Health', b: `${pendBL} open backlog item${pendBL===1?'':'s'}. Clear 1 small backlog daily to keep momentum.` },
+    { t: 'Study Consistency', b: `${state.jee.hours.reduce((a,b)=>a+(+b.total||0),0).toFixed(1)}h total logged · Current streak: ${getJEEStudyStreak()} days.` }
+  ];
+}
+function copyAICoachPrompt() {
+  const ins = computeCoachInsights();
+  const txt = `Act as a calm, supportive JEE mentor. Here is my live snapshot (${getLocalDateStr()}):\n` +
+    ins.map(x => `- ${x.t}: ${x.b}`).join('\n') +
+    `\nGive me a realistic, low-stress 3-step plan for the next 7 days.`;
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('AI Coach Prompt copied!'); } catch(e) { showToast('Copy failed.'); }
+  document.body.removeChild(ta);
+}
+function renderJeePractice() {
+  if (!document.getElementById('pr-date').value) document.getElementById('pr-date').value = getLocalDateStr();
+  populatePracChapters();
+  document.getElementById('local-coach-body').innerHTML = computeCoachInsights().map(i =>
+    `<div class="card-soft"><div class="font-bold text-sm mb-2">${i.t}</div><div class="text-xs text-muted">${i.b}</div></div>`
+  ).join('');
+
+  const totQ = state.jee.practiceLogs.reduce((a,b)=>a+(+b.questions||0), 0);
+  document.getElementById('prac-total-badge').textContent = `${totQ} Qs`;
+  document.getElementById('prac-logs-list').innerHTML = state.jee.practiceLogs.map(p =>
+    `<div class="row-item"><div><strong class="text-sm">${esc(p.chapterName)}</strong><div class="text-xs text-muted">${p.date} · ${esc(p.subject)}</div></div><span class="badge badge-sage">${p.questions} Qs</span></div>`
+  ).join('');
+
+  const sMap = { physics: 0, chemistry: 0, maths: 0 }, cMap = {};
+  state.jee.practiceLogs.forEach(p => {
+    if (sMap[p.subject] !== undefined) sMap[p.subject] += (+p.questions || 0);
+    const k = `${p.subject}: ${p.chapterName}`; cMap[k] = (cMap[k] || 0) + (+p.questions || 0);
+  });
+  document.getElementById('prac-subj-totals').innerHTML = `<div class="flex gap-2 wrap">${Object.entries(sMap).map(([k,v]) =>
+    `<span class="badge ${subBadgeClass(k)}" style="text-transform:capitalize;">${k}: ${v} Qs</span>`
+  ).join('')}</div>`;
+  document.getElementById('prac-chap-totals').innerHTML = Object.entries(cMap).sort((a,b)=>b[1]-a[1]).map(([k,v]) =>
+    `<div class="row-item"><span class="text-xs font-bold">${esc(k)}</span><span class="badge badge-sage">${v} Qs</span></div>`
+  ).join('');
+
+  document.getElementById('bl-streak-badge').textContent = `No-Backlog Streak: ${state.jee.backlogStreak || 0}d`;
+  const filteredBL = state.jee.backlogs.filter(b => {
+    if (blFilter === 'calendar') return !!b.fromCalendar && !b.done;
+    if (blFilter === 'manual') return !b.fromCalendar && !b.done;
+    if (blFilter === 'done') return !!b.done;
+    return true;
+  });
+  document.getElementById('backlogs-list').innerHTML = filteredBL.length ? filteredBL.map(b => `
+    <div class="row-item wrap">
+      <div class="flex gap-2" style="align-items:flex-start; flex:1; cursor:pointer;" onclick="toggleBacklog(${b.id})">
+        <span class="chk ${b.done?'on':''}" style="margin-top:2px;">${b.done?'✓':''}</span>
+        <div>
+          <div class="text-sm" style="${b.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(b.title)}</div>
+          ${b.details ? `<div class="text-xs text-muted">${esc(b.details)}</div>` : ''}
+        </div>
+      </div>
+      <div class="flex gap-2" style="align-items:center;">
+        ${b.fromCalendar ? `<span class="badge badge-amber">From Calendar</span>` : ''}
+        <span class="badge ${subBadgeClass(b.subject)}">${esc(b.subject)}</span>
+        <button class="btn btn-outline btn-sm" onclick="deleteBacklog(${b.id})" title="Dismiss">✕</button>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">No backlog items here 🌿</div>`;
+
+  const filteredTD = state.jee.todos.filter(t => todoFilter === 'all' || (todoFilter === 'open' ? !t.done : t.done));
+  document.getElementById('jee-todos-list').innerHTML = filteredTD.length ? filteredTD.map(t => `
+    <div class="row-item">
+      <div class="flex gap-2" style="align-items:center; flex:1; cursor:pointer;" onclick="toggleJeeTodo(${t.id})">
+        <span class="chk ${t.done?'on':''}">${t.done?'✓':''}</span>
+        <span class="text-sm" style="${t.done?'text-decoration:line-through;opacity:0.6;':''}">${esc(t.title)}</span>
+      </div>
+      <div class="flex gap-2" style="align-items:center;">
+        <span class="badge ${subBadgeClass(t.subject)}">${esc(t.subject)}</span>
+        <button class="btn btn-outline btn-sm" onclick="deleteJeeTodo(${t.id})">✕</button>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">No to-dos in this view.</div>`;
+}
+
+/* =====================================================================
+   12. URGE SOS BREATHING & SETTINGS MODAL
+   ===================================================================== */
+let bInt = null, bIdx = 0, bSec = 0, bTimerInt = null;
+const B_STEPS = [{t:'Inhale (4s)',c:'b-in'},{t:'Hold (4s)',c:'b-hold'},{t:'Exhale (4s)',c:'b-out'},{t:'Rest (4s)',c:'b-out'}];
+function openSOSModal() { openModal('modal-sos'); }
+function closeSOSModal() { stopBreathing(); closeModal('modal-sos'); }
+function toggleBreathing() {
+  if (bInt) return stopBreathing();
+  bIdx = 0; bSec = 0; applyBreath();
+  bInt = setInterval(() => { bIdx = (bIdx + 1) % 4; applyBreath(); }, 4000);
+  bTimerInt = setInterval(() => {
+    bSec++;
+    document.getElementById('sos-timer').textContent = `${String(Math.floor(bSec/60)).padStart(2,'0')}:${String(bSec%60).padStart(2,'0')}`;
+  }, 1000);
+  document.getElementById('sos-toggle').textContent = 'Stop Breathing';
+}
+function applyBreath() {
+  const s = B_STEPS[bIdx], c = document.getElementById('sos-circle');
+  c.className = `breath-circle ${s.c}`; c.textContent = s.t;
+}
+function stopBreathing() {
+  clearInterval(bInt); clearInterval(bTimerInt); bInt = null;
+  const c = document.getElementById('sos-circle');
+  if (c) { c.className = 'breath-circle'; c.textContent = 'Ready'; }
+  document.getElementById('sos-toggle').textContent = 'Start Breathing';
+}
+
+function openSettingsModal() {
+  document.getElementById('set-clean-label').value = state.cleanStreak.label;
+  document.getElementById('set-auto-bl-chk').checked = !!state.autoBacklog;
+  document.getElementById('set-auto-bl-mode').value = state.autoBacklogMode || 'midnight';
+  renderSyncProviderFields();
+  document.getElementById('sync-token-in').value = syncConfig.token || '';
+  document.getElementById('sync-vault-in').value = syncConfig.vaultId || '';
+  cancelPullConfirm(); cancelRestoreOriginal(); updateSyncUI(); openModal('modal-settings');
+}
+function saveCleanLabel() {
+  state.cleanStreak.label = document.getElementById('set-clean-label').value.trim() || 'Personal Reset';
+  saveState(); renderActiveTab(); showToast('Label updated.');
+}
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(getSyncedPayload(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `quiet-steps-backup-${getLocalDateStr()}.json`; a.click();
+  showToast('Full backup downloaded!');
+}
+function requestRestoreOriginal() { document.getElementById('restore-orig-confirm').style.display = 'block'; }
+function cancelRestoreOriginal() { const el = document.getElementById('restore-orig-confirm'); if (el) el.style.display = 'none'; }
+function confirmRestoreOriginal() {
+  const jt = deepClone(JEETRACK_RESTORED);
+  state.jee = {
+    ...state.jee,
+    tests: jt.tests,
+    hours: jt.hours,
+    backlogs: jt.backlogs,
+    todos: jt.todos,
+    upcoming: jt.upcoming,
+    syllabus: jt.syllabus,
+    practiceLogs: jt.practiceLogs
+  };
+  state.schedule = deepClone(INITIAL_SCHEDULE);
+  state.dismissedCalendarIds = [];
+  saveState();
+  syncMissedScheduleToBacklog(false);
+  cancelRestoreOriginal();
+  renderActiveTab();
+  showToast('Original JEETrack & Calendar data restored! 🌿');
+}
+function importBackup(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.tests && data.syllabus && !data.jee) {
+        state.jee.tests = data.tests || [];
+        state.jee.hours = data.hours || [];
+        state.jee.backlogs = data.backlogs || [];
+        state.jee.todos = data.todos || [];
+        state.jee.upcoming = data.upcoming || [];
+        if (data.syllabus) state.jee.syllabus = data.syllabus;
+        state.jee.practiceLogs = data.practiceLogs || [];
+        showToast('Raw JEETrack backup imported!');
+      } else {
+        applySyncedPayload(data);
+        showToast('Quiet Steps backup restored!');
+      }
+      saveState(); applyTheme(); renderActiveTab(); closeModal('modal-settings');
+    } catch (err) { showToast('Could not read JSON file.'); }
+  };
+  r.readAsText(f);
+}
+
+/* =====================================================================
+   13. BOOTSTRAP
+   ===================================================================== */
+window.addEventListener('DOMContentLoaded', async () => {
+  applyTheme();
+  await initAudioDB();
+  if (navigator.storage && navigator.storage.persist) { try { await navigator.storage.persist(); } catch(e){} }
+
+  syncMissedScheduleToBacklog(false);
+  updateSyncUI();
+  setInterval(updateSyncUI, 60000);
+
+  if (isSyncConnected() && syncConfig.autoSync && navigator.onLine) smartSync(true);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && isSyncConnected() && syncConfig.autoSync && navigator.onLine) smartSync(true);
+  });
+  window.addEventListener('online', () => {
+    updateSyncUI();
+    if (isSyncConnected() && (syncConfig.hasPendingSync || syncConfig.autoSync)) smartSync(true);
+  });
+  window.addEventListener('offline', () => updateSyncUI());
+
+  document.querySelectorAll('#desktop-nav .nav-btn, #mobile-nav .mob-btn').forEach(b => {
+    b.addEventListener('click', () => switchTab(b.dataset.tab));
+  });
+  switchTab('today');
+});
+</script>
+</body>
+</html>
